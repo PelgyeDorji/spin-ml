@@ -1,0 +1,30 @@
+# Milestone A1: 2D Ising Monte Carlo + validation.
+# Run:  python scripts/a1_ising_mc.py --quick     (a couple of minutes)
+#       python scripts/a1_ising_mc.py             (full)
+seed: 20261214
+
+# 24 temperatures in [1.0, 3.5], denser near T_c = 2.2692.
+temperatures: [1.0, 1.25, 1.5, 1.75, 1.9, 2.0, 2.05, 2.1, 2.15, 2.2, 2.225, 2.25,
+               2.27, 2.29, 2.31, 2.35, 2.4, 2.45, 2.5, 2.6, 2.75, 3.0, 3.25, 3.5]
+
+# Main production runs (Wolff). Lengths are in sweeps.
+quick:
+  sizes: [8, 16]
+  n_burn: 500
+  n_pilot: 2000
+  n_measure: 10000
+  n_configs: 500          # decorrelated snapshots saved per (L, T) for the ML milestones
+  # Metropolis-vs-Wolff autocorrelation comparison
+  tau_sizes: [16]
+  tau_sweeps: 40000
+full:
+  sizes: [8, 16, 32]
+  n_burn: 2000
+  n_pilot: 10000
+  n_measure: 100000
+  n_configs: 5000
+  tau_sizes: [16, 32]
+  tau_sweeps: 200000
+
+# Temperatures (below / near / above T_c) for the correlation-function figure.
+correlation_temperatures: [1.75, 2.27, 3.0]

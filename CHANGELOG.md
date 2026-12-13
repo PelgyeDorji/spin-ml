@@ -1,0 +1,15 @@
+# Changelog
+
+An honest, day-by-day log of what was done, including what went wrong.
+
+## 2026-12-14: Milestone A1 (Ising Monte Carlo + validation)
+
+- Environment: Windows 11, 16-thread AMD CPU, 16 GB RAM. Created a project-local `.venv` from Anaconda Python 3.14 (nothing installed system-wide). PyTorch is deferred to A2.
+- Repository scaffold: `src/spinml` package, `configs/`, `scripts/`, `tests/`, `docs/notes/`, `results/`, `figures/`.
+- Implemented Numba Metropolis and Wolff samplers (`src/spinml/ising/mc.py`).
+- Implemented exact references (`src/spinml/ising/exact.py`): Onsager energy, Yang magnetisation, Kaufman's finite-lattice partition function, and brute-force enumeration. Kaufman agrees with enumeration to ~1e-15 for L = 2, 3, 4.
+- Implemented autocorrelation-time and jackknife error analysis (`src/spinml/utils/stats.py`), tested on an AR(1) process with known τ.
+- **Bug found by the validation tests:** the first Wolff "sweep" (flip clusters until ≥ N spins flipped) was biased (L = 8, T = 2.6: e = −1.231 vs exact −1.119). The cause was a state-dependent measurement time. Fixed by using a fixed number of clusters per sweep, set during burn-in. Diagnosis and explanation are in `docs/notes/A1_ising_monte_carlo.md` §5.
+- First full run: specific-heat pulls vs exact were too wide (3 of 72 points ≥ 3σ, max 4.3σ). Independent-seed replicas showed no bias but noisy error bars. I changed the jackknife from 20 to 50 blocks, reran, and then froze the analysis. 2 points remain just over 3σ; this is reported as a caveat in `RESULTS.md`.
+- Final full run: Binder crossings 2.2633 ± 0.0016 (8/16) and 2.2660 ± 0.0011 (16/32) vs exact 2.2692; energy pulls RMS 0.85–0.97; Metropolis/Wolff cost ratio at T_c of 26× (L = 16) and 73× (L = 32).
+- 50 tests pass. `scripts/a1_ising_mc.py --quick` takes ~20 s and the full run ~9 min. Figures are in `figures/`, numbers in `results/a1_ising_full.json` and `RESULTS.md`.
