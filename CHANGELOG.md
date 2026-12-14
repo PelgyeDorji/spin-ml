@@ -13,3 +13,13 @@ An honest, day-by-day log of what was done, including what went wrong.
 - First full run: specific-heat pulls vs exact were too wide (3 of 72 points ≥ 3σ, max 4.3σ). Independent-seed replicas showed no bias but noisy error bars. I changed the jackknife from 20 to 50 blocks, reran, and then froze the analysis. 2 points remain just over 3σ; this is reported as a caveat in `RESULTS.md`.
 - Final full run: Binder crossings 2.2633 ± 0.0016 (8/16) and 2.2660 ± 0.0011 (16/32) vs exact 2.2692; energy pulls RMS 0.85–0.97; Metropolis/Wolff cost ratio at T_c of 26× (L = 16) and 73× (L = 32).
 - 50 tests pass. `scripts/a1_ising_mc.py --quick` takes ~20 s and the full run ~9 min. Figures are in `figures/`, numbers in `results/a1_ising_full.json` and `RESULTS.md`.
+
+## 2026-12-15: Milestone A2 (CNN phase classifier + Z2 symmetry) and project site
+
+- Installed PyTorch 2.15 (CPU) into `.venv`.
+- `src/spinml/models/cnn_classifier.py`: translation-invariant CNN (circular padding + global pooling), Z2-symmetrised wrapper, and a |m| logistic baseline. Tests check exact Z2 and translation invariance (58 tests pass).
+- `scripts/a2_phase_classifier.py`: finite-size study (L = 8, 16, 32, 3 seeds), symmetry-treatment comparison, m > 0 stress test, and label-window robustness check.
+- Found in the quick run: the CNN's "T_c" sat near the midpoint of my label boundaries. I added the label-window experiment to test this. Result: the dependence is strong at small L (slope 1.13 at L = 8) and shrinks to 0.34 at L = 32.
+- Fixed a flaw in my first stress test: the test set already contained both signs of m, so flipping it was not "unseen". The test now compares m > 0 with the same configurations flipped to m < 0. I also fixed swapped value labels in the figure.
+- Headline numbers: CNN 0.5-crossing 2.293 ± 0.004 at L = 32 (|m| baseline 2.309; exact 2.269). Plain CNN trained on m > 0 scores 99.8% and drops to 47.6% on flipped data; augmented and invariant CNNs keep 99.7%.
+- Added a one-page project site (`site/`) and a GitHub Pages workflow (`.github/workflows/pages.yml`). Repository name chosen: `spin-ml`.

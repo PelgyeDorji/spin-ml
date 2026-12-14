@@ -76,6 +76,19 @@ def mean_and_error(x: np.ndarray, tau: float | None = None) -> tuple[float, floa
     return float(x.mean()), float(np.sqrt(2.0 * tau * var / n))
 
 
+def level_crossing(x: np.ndarray, y: np.ndarray, level: float = 0.5) -> float:
+    """First x where a (mostly decreasing) curve y(x) drops through ``level``.
+
+    Linear interpolation between the two bracketing points; NaN if it never crosses.
+    """
+    x = np.asarray(x, dtype=np.float64)
+    d = np.asarray(y, dtype=np.float64) - level
+    for k in range(len(d) - 1):
+        if d[k] >= 0 > d[k + 1]:
+            return float(x[k] + (x[k + 1] - x[k]) * d[k] / (d[k] - d[k + 1]))
+    return float("nan")
+
+
 def jackknife(
     series: Sequence[np.ndarray],
     func: Callable[..., float],

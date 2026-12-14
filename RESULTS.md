@@ -42,3 +42,23 @@ Honest summary of findings. Every number comes from `results/*.json`, produced b
 * **Specific-heat error bars are slightly imperfect at L = 8.** Pulls against the exact specific heat have RMS 1.33 / 0.98 / 1.20 (L = 8 / 16 / 32). Two of 72 points are just over 3σ (3.3σ and 3.1σ, both L = 8), where chance predicts about 0.2. I reran those temperatures with 16 independent seeds: the replica mean agrees with the exact value (e.g. 1.1275 ± 0.0019 vs 1.1252), so there is **no bias**. The individual runs are about 2.5σ fluctuations once the true replica spread is used. The jackknife error bar for c may be about 15% too small at L = 8 near T_c, which is within the noise of that comparison. The analysis was changed once (20 → 50 jackknife blocks; see notes) and then frozen.
 * Small lattices (L ≤ 32): T_c estimates carry visible finite-size shifts. The purpose here is validated training data, not a precision T_c measurement.
 * The bias found and fixed during development (Wolff sweep definition) is documented in `docs/notes/A1_ising_monte_carlo.md` §5 and `CHANGELOG.md`.
+
+## Module A2: CNN phase classifier and Z2 symmetry
+
+**Setup.** Small CNN (5,889 parameters; circular padding + global average pooling, so exactly translation-invariant). Labels only for T ≤ 2.0 ("ordered") and T ≥ 2.6 ("disordered"); temperatures in between are never labelled. 2,000 A1 snapshots per T (80/20 split), 8 epochs of Adam, 3 seeds. Source: `results/a2_cnn_full.json` (`python scripts/a2_phase_classifier.py`). Method after Carrasquilla & Melko (2017).
+
+### Key findings
+
+1. **The CNN locates the transition close to, but not at, T_c.** P(ordered) crosses 0.5 at 2.294 ± 0.014, 2.279 ± 0.007 and 2.293 ± 0.004 for L = 8, 16 and 32 (seed std; exact 2.2692). The estimate does not move steadily towards T_c with L.
+2. **It has essentially learned |m|.** A 2-parameter logistic regression on |m| gives 2.302, 2.303 and 2.309, with test accuracy within 0.5 points of the CNN at every L. The CNN's crossing is consistently 0.008–0.024 closer to T_c, which is a small effect.
+3. **The "learned T_c" depends on where the labels are, and less so for larger L.** Over four label windows, the slope of the estimate against the window midpoint is 1.13 / 0.78 / 0.34 for L = 8 / 16 / 32 (range 0.33 / 0.25 / 0.11). The labelling systematic (~0.1 at L = 32) dwarfs the seed-to-seed error (0.004).
+4. **Symmetry handling matters when the data do not show the symmetry.** Trained only on m > 0, the plain CNN scores 99.8% on m > 0 and **47.6%** on the same configurations flipped. Augmented and Z2-invariant CNNs score 99.7% on both. With normal (symmetric) data all three reach 99.7–99.8%. The per-configuration Z2 violation is 0.066 (plain), 0.022 (augmented) and exactly 0 (invariant), the last at 2× inference cost.
+
+| | |
+|---|---|
+| ![](figures/a2_phase_probability.png) | ![](figures/a2_symmetry_and_tc.png) |
+
+### Limitations
+* The label-window study uses one seed per window.
+* The T_c estimate carries a labelling systematic of ~0.1 at L ≤ 32. It is a qualitative locator, not a precision method; A1's Binder crossing is far more precise (±0.001).
+* Small lattices only; no claim that the CNN finds anything beyond the order parameter.

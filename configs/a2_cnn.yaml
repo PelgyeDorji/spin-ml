@@ -1,0 +1,36 @@
+# Milestone A2: CNN phase classifier (Carrasquilla & Melko 2017 style).
+# Needs the A1 data:  python scripts/a1_ising_mc.py [--quick]
+# Run:  python scripts/a2_phase_classifier.py --quick   |   python scripts/a2_phase_classifier.py
+seed: 20261215
+
+# Labels come ONLY from temperatures far from T_c = 2.269; the band in between is never labelled.
+T_ordered_max: 2.0       # T <= 2.0  -> "ordered"   (label 1)
+T_disordered_min: 2.6    # T >= 2.6  -> "disordered" (label 0)
+test_fraction: 0.2       # per temperature, held out for testing and for the P(ordered) curve
+
+# Robustness check: does the estimated T_c depend on WHERE we put the labels?
+# Each pair is (T_ordered_max, T_disordered_min); their midpoints are 2.125, 2.25, 2.30, 2.425.
+label_windows: [[1.75, 2.5], [1.5, 3.0], [2.0, 2.6], [2.1, 2.75]]
+
+model:
+  channels: 16
+  hidden: 32
+
+quick:
+  data_mode: quick       # uses data/ising/quick (500 configs per T)
+  sizes: [16]            # finite-size study
+  compare_L: 16          # lattice used to compare symmetry treatments
+  n_per_T: 500
+  seeds: [0]
+  epochs: 4
+  batch_size: 128
+  lr: 0.001
+full:
+  data_mode: full        # uses data/ising/full (5000 configs per T)
+  sizes: [8, 16, 32]
+  compare_L: 16
+  n_per_T: 2000
+  seeds: [0, 1, 2]
+  epochs: 8
+  batch_size: 128
+  lr: 0.001

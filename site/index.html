@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry-aware machine learning for lattice spin systems</title>
+<meta name="description" content="Physics simulations as training data, and symmetry as an inductive bias: Ising Monte Carlo validated against exact results, CNN phase classification with Z2 symmetry, and (in progress) generative models and equivariant Transformers for Self-Learning Monte Carlo.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="eyebrow">Research project · work in progress · updated {{BUILD_DATE}}</p>
+  <h1>Symmetry-aware machine learning for lattice spin systems</h1>
+  <p class="lede">Physics simulations as training data, and the symmetries of physics built into the models. A small, fully reproducible study in two modules: generative modelling of the 2D Ising model, and a rotation-equivariant Transformer for Self-Learning Monte Carlo of classical Heisenberg spins.</p>
+  <p class="byline">Author: <span id="author">Pelgye Dorji</span> · Undergraduate, Computer Science (AI &amp; Data Science)</p>
+  <div class="links">
+    <a class="btn primary" href="{{REPO_URL}}">Code on GitHub</a>
+    <a class="btn" href="{{REPO_URL}}/blob/main/RESULTS.md">Full results</a>
+    <a class="btn" href="{{REPO_URL}}/tree/main/docs/notes">Method notes</a>
+    <a class="btn" href="{{REPO_URL}}/blob/main/CHANGELOG.md">Progress log</a>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#overview">Overview</a>
+  <a href="#a1">A1 · Validated simulator</a>
+  <a href="#a2">A2 · Phase classifier &amp; Z2 symmetry</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#reproduce">Reproduce</a>
+  <a href="#refs">References</a>
+</nav>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="sub">Two questions, one theme: <em>can a learned model capture the statistics of a physical system, and does building in the system's symmetry make it better?</em></p>
+  <div class="cards">
+    <div class="card">
+      <h3>Module A · Ising model</h3>
+      <p>Simulate the 2D Ising model, validate the simulator against exact solutions, then train models on the data: a CNN that locates the phase transition, and a temperature-conditioned generative model checked statistically against Monte Carlo, the way mock catalogues are checked against simulations.</p>
+      <span class="status done">A1 done</span><span class="status done">A2 done</span><span class="status todo">A3 next</span>
+    </div>
+    <div class="card">
+      <h3>Module B · Heisenberg spins + SLMC</h3>
+      <p>A simplified, classical-spin replication of Nagai &amp; Tomiya (2024): compare linear, plain-Transformer and O(3)-equivariant-Transformer effective models inside Self-Learning Monte Carlo, including acceptance rate versus number of layers.</p>
+      <span class="status todo">planned</span>
+    </div>
+  </div>
+  <div class="callout info"><b>Ground rules for this project:</b> every simulator is validated against exact results before any ML touches its data; every number on this page comes from a script in the repository with a fixed seed; negative results and caveats are reported, not hidden.</div>
+</section>
+
+<section id="a1">
+  <h2>A1 · An Ising Monte Carlo simulator validated against exact solutions</h2>
+  <p class="sub">Numba-compiled Metropolis and Wolff cluster algorithms on periodic L×L lattices (L = 8, 16, 32), 24 temperatures, autocorrelation-aware error bars.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">2.2660 ± 0.0011</div><div class="k">Binder-cumulant crossing (L = 16/32); exact T<sub>c</sub> = 2.2692</div></div>
+    <div class="stat"><div class="v">72 / 72</div><div class="k">energies within 2.0σ of Kaufman's exact finite-lattice solution</div></div>
+    <div class="stat"><div class="v">73×</div><div class="k">cheaper independent samples with Wolff than Metropolis at T<sub>c</sub> (L = 32)</div></div>
+  </div>
+
+  <figure>
+    <img src="figures/a1_observables.png" alt="Six panels: energy, absolute magnetisation, specific heat, susceptibility and Binder cumulant versus temperature for L = 8, 16, 32, with exact curves; bottom-right panel shows normalised deviations from the exact energy, all within about two standard errors.">
+    <figcaption><b>Simulation vs exact results.</b> Monte Carlo points against Onsager's and Yang's infinite-lattice solutions and Kaufman's exact solution for the same finite L. Bottom right: (MC − exact)/error for the energy, which scatters like a standard normal, as it should if both the values and the error bars are right.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/a1_autocorrelation.png" alt="Integrated autocorrelation time and CPU time per independent sample versus temperature for Metropolis and Wolff at L = 16 and 32; Metropolis peaks sharply at the critical temperature while Wolff stays near one sweep.">
+    <figcaption><b>Critical slowing down.</b> Single-spin Metropolis needs ~173 sweeps per independent sample at T<sub>c</sub> for L = 32 (and the cost grows ~4× when L doubles); Wolff clusters need ~1.5.</figcaption>
+  </figure>
+
+  <h3>A bug the validation caught</h3>
+  <p>My first Wolff implementation defined a "sweep" as <em>flip clusters until at least N spins have flipped</em>. Every single cluster move was valid, yet the energies were ~100σ off the exact answer: measuring at a state-dependent stopping time oversamples ordered states. Fixing the number of clusters per sweep during burn-in removed the bias. This is why the tests compare against exact solutions, not just "plausible-looking" curves. <a href="{{REPO_URL}}/blob/main/docs/notes/A1_ising_monte_carlo.md">Full write-up →</a></p>
+</section>
+
+<section id="a2">
+  <h2>A2 · Locating the transition with a CNN, and why symmetry matters</h2>
+  <p class="sub">A small translation-invariant CNN, trained only on temperatures far from T<sub>c</sub>, predicts the phase in between (after Carrasquilla &amp; Melko, 2017). Then: what happens to a model that does not respect the spin-flip symmetry?</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">2.293 ± 0.004</div><div class="k">CNN's P(ordered) = 0.5 at L = 32 (exact T<sub>c</sub> = 2.269), close to a |m|-only baseline (2.309)</div></div>
+    <div class="stat"><div class="v">99.8% → 47.6%</div><div class="k">plain CNN trained on m &gt; 0 only, tested on m &gt; 0 vs flipped configurations</div></div>
+    <div class="stat"><div class="v">1.13 → 0.34</div><div class="k">sensitivity of the "learned T<sub>c</sub>" to the labelling choice, L = 8 → 32</div></div>
+  </div>
+
+  <figure>
+    <img src="figures/a2_phase_probability.png" alt="Predicted probability of the ordered phase versus temperature. Left: plain, augmented and invariant CNNs and a magnetisation-only logistic regression at L = 16 nearly overlap. Right: the invariant CNN's curve sharpens as L grows from 8 to 32, crossing 0.5 just above the exact critical temperature.">
+    <figcaption><b>Trained only on the shaded temperatures.</b> The predicted probability falls from 1 to 0 across the unlabelled band and sharpens with lattice size. Left: all symmetry treatments agree with each other and with a 2-parameter logistic regression on |m|. The network has essentially rediscovered the order parameter.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/a2_symmetry_and_tc.png" alt="Left: test accuracy when trained only on positive magnetisation; the plain CNN drops to 0.476 on flipped configurations while augmented and invariant CNNs stay at 0.997. Middle: transition estimates versus 1/L for the CNN and the magnetisation baseline. Right: estimated transition versus midpoint of the unlabelled band; the slope falls from 1.13 at L = 8 to 0.34 at L = 32.">
+    <figcaption><b>Left:</b> trained only on mostly-up configurations, the plain CNN fails completely on the physically identical mostly-down ones. Spin-flip augmentation or an invariant-by-construction model, f(s) = ½[g(s) + g(−s)], fixes it. <b>Right:</b> an honesty check. At small L the network's "T<sub>c</sub>" largely tracks where I put the labels (slope ≈ 1). The dependence shrinks as L grows and the transition sharpens.</figcaption>
+  </figure>
+
+  <p>The invariant model is the simplest case of <em>symmetry by construction</em>: average over the symmetry group, here just {identity, flip all spins}. Module B needs the same idea for continuous 3D rotations, where averaging is impossible and equivariant layers are required. <a href="{{REPO_URL}}/blob/main/docs/notes/A2_phase_classifier.md">Full write-up →</a></p>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap</h2>
+  <table>
+    <tr><th>Milestone</th><th>What</th><th>Status</th></tr>
+    <tr><td>A1</td><td>Ising Monte Carlo (Metropolis + Wolff), validated against exact solutions</td><td><span class="status done">done</span></td></tr>
+    <tr><td>A2</td><td>CNN phase classifier; Z2 symmetry: plain vs augmentation vs invariant-by-construction</td><td><span class="status done">done</span></td></tr>
+    <tr><td>A3</td><td>Temperature-conditioned autoregressive generative model; statistical validation against MC (energy/|m| distributions, C(r), held-out temperatures)</td><td><span class="status wip">next</span></td></tr>
+    <tr><td>B1</td><td>Classical Heisenberg model with biquadratic coupling; O(3)-invariance tests</td><td><span class="status todo">planned</span></td></tr>
+    <tr><td>B2</td><td>Linear vs plain Transformer vs equivariant Transformer effective models; rotation test, data efficiency</td><td><span class="status todo">planned</span></td></tr>
+    <tr><td>B3</td><td>Self-Learning Monte Carlo: acceptance, autocorrelation, acceptance vs number of layers</td><td><span class="status todo">planned</span></td></tr>
+  </table>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+  <p>Runs on a laptop CPU. Every experiment has a <code>--quick</code> mode (under a minute) and a full mode.</p>
+<pre>python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt torch
+.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m pytest                          # physics + symmetry tests
+.venv\Scripts\python scripts\a1_ising_mc.py            # A1: simulate + validate (~9 min)
+.venv\Scripts\python scripts\a2_phase_classifier.py    # A2: CNN experiments</pre>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>L. Onsager, <i>Phys. Rev.</i> 65, 117 (1944). Exact solution of the 2D Ising model.</li>
+    <li>B. Kaufman, <i>Phys. Rev.</i> 76, 1232 (1949). Exact partition function of the finite lattice.</li>
+    <li>C. N. Yang, <i>Phys. Rev.</i> 85, 808 (1952). Spontaneous magnetisation.</li>
+    <li>U. Wolff, <i>Phys. Rev. Lett.</i> 62, 361 (1989). Cluster Monte Carlo algorithm.</li>
+    <li>J. Carrasquilla &amp; R. G. Melko, <i>Nature Physics</i> 13, 431 (2017). Machine learning phases of matter.</li>
+    <li>J. Liu, Y. Qi, Z. Y. Meng, L. Fu, <i>Phys. Rev. B</i> 95, 041101(R) (2017). Self-learning Monte Carlo.</li>
+    <li>Y. Nagai &amp; A. Tomiya, <i>J. Phys. Soc. Jpn.</i> 93, 114007 (2024), arXiv:2306.11527. Self-learning Monte Carlo with equivariant Transformer.</li>
+  </ol>
+  <p class="tag">Citation details are being verified against the publishers; see <a href="{{REPO_URL}}/blob/main/docs/references.md">references.md</a> for status.</p>
+</section>
+
+<footer>
+  Built from the repository by GitHub Actions. All figures are generated by the scripts in <code>scripts/</code> with fixed seeds; numbers are copied from <code>results/*.json</code>.
+</footer>
+</main>
+</body>
+</html>
