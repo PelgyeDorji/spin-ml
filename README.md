@@ -1,6 +1,6 @@
 # spin-ml: Symmetry-aware machine learning for lattice spin systems
 
-**Project site:** https://pelgyedorji.github.io/spin-ml/
+**Project site:** https://pelgyedorji.github.io/spin-ml/ — live Ising simulator, interactive results, the A2 CNN running in the browser, and a 3D Heisenberg spin preview. Build it locally with `python scripts/build_site.py` and serve `_site/` (e.g. `python -m http.server --directory _site`); `node site/tests/validate.mjs` checks the browser code against exact results and PyTorch.
 
 > **Status (15 Dec 2026): Milestones A1 and A2 complete.** The Ising simulator is validated against exact solutions; a CNN phase classifier and a Z2-symmetry study are done. Next: A3 (generative model), then Module B.
 

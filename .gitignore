@@ -7,11 +7,12 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Large generated artefacts (regenerate with the scripts; see README)
-data/
-checkpoints/
+/data/
+/checkpoints/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+/_site/

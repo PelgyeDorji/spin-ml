@@ -23,3 +23,11 @@ An honest, day-by-day log of what was done, including what went wrong.
 - Fixed a flaw in my first stress test: the test set already contained both signs of m, so flipping it was not "unseen". The test now compares m > 0 with the same configurations flipped to m < 0. I also fixed swapped value labels in the figure.
 - Headline numbers: CNN 0.5-crossing 2.293 ± 0.004 at L = 32 (|m| baseline 2.309; exact 2.269). Plain CNN trained on m > 0 scores 99.8% and drops to 47.6% on flipped data; augmented and invariant CNNs keep 99.7%.
 - Added a one-page project site (`site/`) and a GitHub Pages workflow (`.github/workflows/pages.yml`). Repository name chosen: `spin-ml`.
+
+## 2026-12-15: Interactive project site
+
+- Redesigned the site (`site/`): a live 128×128 Ising lattice as the hero, interactive D3 charts of every A1/A2 result (hover tooltips, legend toggles, observable/size/temperature switches), a playground, and a Module B preview.
+- **Playground:** a JavaScript port of the Metropolis and Wolff samplers (`site/js/ising.js`, same fixed-clusters-per-sweep rule as the Python code) and a plain-JS forward pass of the A2 CNN (`site/js/cnn.js`). Two CNNs are trained for the browser by `scripts/export_site_data.py` at L = 32: the Z2-invariant one and a plain one trained on m > 0 only (held-out accuracy 100% on m > 0, 42% on flipped configurations). Flipping a cold lattice in the browser shows the failure live.
+- **Module B preview:** classical Heisenberg spins in 3D (three.js) with Metropolis updates; a random global rotation leaves the exact energy unchanged to ~1e-14 (rounding). The Transformer comparison is marked "coming", nothing is pre-filled.
+- **Checks before deploy:** `site/tests/validate.mjs` compares the JS samplers with exact energies (enumeration at L = 4, Kaufman at L = 8; all 10 within 2.4σ) and the JS CNN with PyTorch logits (max difference 1.7e-6, exact Z2 invariance). The Pages workflow runs it and refuses to deploy if it fails. `scripts/build_site.py` assembles `_site/` locally and in CI.
+- `.gitignore`: anchored `/data/` and `/checkpoints/` to the repository root so `site/data/` (the exported results, ~600 KB) is tracked.
