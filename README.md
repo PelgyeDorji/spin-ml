@@ -1,5 +1,7 @@
 # spin-ml: Symmetry-aware machine learning for lattice spin systems
 
+**Project site:** https://pelgyedorji.github.io/spin-ml/
+
 > **Status (15 Dec 2026): Milestones A1 and A2 complete.** The Ising simulator is validated against exact solutions; a CNN phase classifier and a Z2-symmetry study are done. Next: A3 (generative model), then Module B.
 
 This project has two modules, linked by one theme: **physics simulations as data, and symmetry as an inductive bias for ML.**
