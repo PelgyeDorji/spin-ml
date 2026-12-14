@@ -62,3 +62,35 @@ Honest summary of findings. Every number comes from `results/*.json`, produced b
 * The label-window study uses one seed per window.
 * The T_c estimate carries a labelling systematic of ~0.1 at L ≤ 32. It is a qualitative locator, not a precision method; A1's Binder crossing is far more precise (±0.001).
 * Small lattices only; no claim that the CNN finds anything beyond the order parameter.
+
+## Module A3: Temperature-conditioned generative model
+
+**Setup.** Gated PixelCNN (5 layers, 32 channels, 265k parameters) with temperature conditioning and an exactly Z2-symmetric likelihood, q_sym(s) = ½[q(s) + q(−s)]. Trained on L = 16 A1 snapshots: 2,500 per temperature at 19 temperatures, 12 epochs, 30 min on the CPU. **Five temperatures are never seen in training:** T = 1.5, 2.25, 2.27, 2.29 and 3.0. At each of the 24 temperatures, 2,500 generated configurations are compared with 2,500 MC configurations that were never used in training. Source: `results/a3_generative_full.json` (`python scripts/a3_generative.py`) and `results/a3_boundary_diagnostic_full.json` (`python scripts/a3_boundary_diagnostic.py`).
+
+### Key findings
+
+1. **The model is close to the true Boltzmann distribution, measured exactly.** Using Kaufman's exact log Z, KL(p‖q) per spin is 0.0027 on average over the training temperatures and at most 0.006 (T = 2.5). Up to T = 2.0 it is consistent with 0 (within 2σ). KL(q‖p) is similar (≤ 0.005). For a whole 256-spin lattice this is at most about 1.5 nats.
+2. **No generalisation penalty on held-out temperatures, including the critical window.** Held-out KL(p‖q)/N averages 0.0023, the largest being 0.0046 ± 0.0016 at T = 2.25. That is within noise of the neighbouring training temperatures (2.225: 0.0027; 2.31: 0.0040). The correlation function G(r) at the held-out T = 2.27 and 3.0 matches MC at every distance (`figures/a3_correlation.png`).
+3. **But the samples are statistically distinguishable from MC, and the cause is found.** Generated energies are biased high, increasingly so above T_c: pulls against the exact energy have RMS 6.6 (max 13 at T = 3.25), and W1(energy) is 1–10× the MC-vs-MC noise floor. **Diagnosis:** the autoregressive model cannot condition across the periodic boundary (spin 1 cannot see spin N). Bonds inside the lattice match MC within noise at every temperature. Bonds that cross the boundary are too weak, by up to 0.20 (T = 2.75). Those bonds are 1/L of all bonds, which accounts for the energy bias almost exactly (T = 3.0: predicted +0.030 per spin, observed +0.031). |m| distributions (W1 within 0.6–2.5× noise) and χ are much less affected (`figures/a3_boundary_diagnostic.png`).
+4. **Used inside Monte Carlo, the model gives exact results.** With q as the proposal for independence Metropolis–Hastings, acceptance is 98% at T = 1.0, falls through T_c, and bottoms out at 29% at T = 2.5. The corrected energies agree with the exact values (pull RMS 1.12, max 2.25 over 24 temperatures). The model's errors cost efficiency, not correctness.
+
+| T | held out? | KL(p‖q)/N | W1(e) / MC noise | NMC acceptance |
+|---|---|---|---|---|
+| 1.50 | yes | 0.0003 ± 0.0006 | 4.1 | 0.88 |
+| 2.00 | | 0.0009 ± 0.0011 | 2.0 | 0.73 |
+| 2.25 | yes | 0.0046 ± 0.0016 | 1.8 | 0.49 |
+| 2.27 | yes | 0.0024 ± 0.0016 | 2.2 | 0.46 |
+| 2.29 | yes | 0.0014 ± 0.0016 | 2.7 | 0.46 |
+| 2.50 | | 0.0058 ± 0.0013 | 4.9 | 0.29 |
+| 3.00 | yes | 0.0026 ± 0.0008 | 5.0 | 0.35 |
+
+| | |
+|---|---|
+| ![](figures/a3_thermodynamics.png) | ![](figures/a3_kl_and_neural_mc.png) |
+| ![](figures/a3_boundary_diagnostic.png) | ![](figures/a3_samples.png) |
+
+### Limitations
+* **Periodic boundaries are not representable** by a raster-order autoregressive model with zero padding. This is the main source of error, and it is a property of the architecture, not of training. Possible fixes (not tried): conditioning the last row on the first, or generating a larger open lattice and comparing with open-boundary MC.
+* One model, one seed, one lattice size (L = 16). Sampling is sequential (256 network evaluations per batch), so larger L becomes slow.
+* KL estimates carry MC noise of ±0.001 per spin, so small negative values appear. The KS test rejects at the 5% level at most temperatures with 2,500 samples, consistent with finding 3.
+* The specific-heat peak is slightly overestimated near T_c (1.65 ± 0.04 vs 1.50 ± 0.04 at T = 2.27).

@@ -31,3 +31,10 @@ An honest, day-by-day log of what was done, including what went wrong.
 - **Module B preview:** classical Heisenberg spins in 3D (three.js) with Metropolis updates; a random global rotation leaves the exact energy unchanged to ~1e-14 (rounding). The Transformer comparison is marked "coming", nothing is pre-filled.
 - **Checks before deploy:** `site/tests/validate.mjs` compares the JS samplers with exact energies (enumeration at L = 4, Kaufman at L = 8; all 10 within 2.4σ) and the JS CNN with PyTorch logits (max difference 1.7e-6, exact Z2 invariance). The Pages workflow runs it and refuses to deploy if it fails. `scripts/build_site.py` assembles `_site/` locally and in CI.
 - `.gitignore`: anchored `/data/` and `/checkpoints/` to the repository root so `site/data/` (the exported results, ~600 KB) is tracked.
+
+## 2026-12-15: Milestone A3 (temperature-conditioned generative model)
+
+- `src/spinml/models/generative.py`: gated PixelCNN (vertical + horizontal stacks, no blind spot) with temperature conditioning, an exactly Z2-symmetric likelihood, and a row-by-row sampler. Tests check the autoregressive mask, exact normalisation (L = 3), Z2 invariance, the sampler against the full forward pass, and the entropy identity against brute-force enumeration (L = 4).
+- `scripts/a3_generative.py`: trains on 19 temperatures and holds out 5 (1.5, 2.25, 2.27, 2.29, 3.0). It validates against unseen MC data with W1/KS and an MC-vs-MC noise floor, thermodynamics, G(r), exact KL divergences in both directions (via Kaufman's log Z), and independence-MH neural Monte Carlo.
+- Full run (L = 16, 52 min): KL(p‖q)/N ≤ 0.006 everywhere; held-out temperatures as good as training ones. Neural-MC energies agree with exact (pull RMS 1.12).
+- **Found in the full run:** generated energies are biased high above T_c (pull RMS 6.6). I added `scripts/a3_boundary_diagnostic.py` to test the hypothesis that the raster-order model can't represent the periodic boundary. Confirmed: interior bonds match MC; bonds across the boundary are too weak by up to 0.20, which explains the energy bias quantitatively. Reported as a finding and a limitation in `RESULTS.md`.

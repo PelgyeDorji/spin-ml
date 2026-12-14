@@ -1,0 +1,39 @@
+# Milestone A3: temperature-conditioned autoregressive generative model of Ising configurations.
+# Needs the A1 data:  python scripts/a1_ising_mc.py [--quick]
+# Run:  python scripts/a3_generative.py --quick   |   python scripts/a3_generative.py
+seed: 20261216
+
+# Temperatures NEVER shown to the model during training. The model must interpolate to them.
+# 2.25, 2.27 and 2.29 remove the whole critical window (the hardest case); 1.5 and 3.0 are
+# easy controls deep in the ordered and disordered phases.
+held_out: [1.5, 2.25, 2.27, 2.29, 3.0]
+
+# Temperatures for the correlation-function comparison (below / near / above T_c).
+correlation_temperatures: [1.75, 2.27, 3.0]
+
+model:
+  channels: 32
+  n_layers: 5        # gated layers after the first; receptive field covers a 16 x 16 lattice
+  kh: 3
+  kw: 5
+
+full:
+  data_mode: full
+  L: 16
+  n_train_per_T: 2500   # first 2500 MC configs at each training temperature
+  n_ref_per_T: 2500     # last 2500 MC configs: never trained on, used as the MC reference
+  n_generate: 2500      # generated samples per temperature
+  epochs: 12
+  batch_size: 128
+  lr: 0.002
+
+quick:
+  data_mode: quick
+  L: 8
+  n_train_per_T: 250
+  n_ref_per_T: 250
+  n_generate: 250
+  epochs: 4
+  batch_size: 64
+  lr: 0.003
+  model: {channels: 16, n_layers: 3, kh: 3, kw: 5}
