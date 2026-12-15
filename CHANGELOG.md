@@ -53,3 +53,11 @@ An honest, day-by-day log of what was done, including what went wrong.
 - **Bug found:** the rotation-test histogram used log10(diff + 1e-12) on a range starting at −9, so exact zeros (≈60% of the linear/equivariant values) fell outside and were silently dropped. Fixed by putting values ≤ 1e-9 into the first bin; added `--redo-rotation`. Also fixed overlapping labels in the figure.
 - The full run was interrupted by a session crash after the 4-layer model. Made the script resumable (each trained model is cached with its info JSON) and resumed; recovered test errors match the log exactly.
 - Results: equivariant 0.0213 RMSE/spin vs linear 0.0485 vs plain 0.164; rotation change ≤ 7e-7 for equivariant/linear vs median 0.032 for plain; equivariant with 100 training configurations beats linear with 12,000; accuracy saturates after one layer.
+
+## 2026-12-16: Milestone B3 (Self-Learning Monte Carlo)
+
+- `src/spinml/slmc/slmc.py`: batched SLMC with the exact acceptance rule; tested with a deliberately wrong linear model against an exactly solvable 1D chain.
+- `src/spinml/utils/stats.py`: `integrated_autocorr_time_chains` (autocovariance pooled over independent chains), tested on AR(1).
+- `scripts/b3_slmc.py`: acceptance, τ, cost in exact evaluations and wall-clock time; correctness vs the Metropolis reference; acceptance vs depth (0–6 layers); 1- vs 4-sweep proposals.
+- Added a frozen-chain guard and a τ-reliability rule (one chain must cover Sokal's window; pooled length ≥ 50τ) after the plain Transformer's SLMC run accepted 0.1% of proposals. Its first-pass "τ = 189, 6.9× speedup" was meaningless, so it is now reported as a bound and excluded from the correctness plot.
+- Results: acceptance linear 0.42, equivariant 0.65, plain 0.001. Equivariant with 4-sweep proposals: 20 exact energies per independent sample, vs 2,625 for Metropolis and ≥ 64 for linear. Acceptance saturates after one layer (not the steady growth reported by Nagai & Tomiya). Plain Metropolis is faster in wall-clock time for this cheap classical Hamiltonian.

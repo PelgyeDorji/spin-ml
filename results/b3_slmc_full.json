@@ -1,0 +1,213 @@
+{
+  "mode": "full",
+  "git_commit": "8943a7c",
+  "settings": {
+    "n_chains": 32,
+    "n_local": 64,
+    "main_steps": 400,
+    "layer_steps": 120,
+    "burn": 20,
+    "save_every": 4,
+    "main_layers": 3,
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "long_local": 256,
+    "long_steps": 150
+  },
+  "metropolis": {
+    "L": 8,
+    "T": 1.5,
+    "n_sweeps": 400000,
+    "energy": -2.915119306150521,
+    "energy_err": 0.003295556977435086,
+    "tau_energy": 20.505588568611973,
+    "acceptance": 0.3697658203125,
+    "delta": 1.1048324005982744,
+    "seconds_per_sweep": 2.4333679500000472e-05,
+    "G": [
+      0.9999999999669704,
+      0.6253837858885474,
+      0.48528010660547466,
+      0.4265838396757714,
+      0.4100991527012977
+    ],
+    "G_err": [
+      1.932259135369191e-11,
+      0.0006912613394674416,
+      0.001060860288395785,
+      0.001262829815322214,
+      0.0013292244040075658
+    ]
+  },
+  "models": {
+    "linear": {
+      "acceptance": 0.42328125,
+      "local_acceptance": 0.3963330078125,
+      "frozen": false,
+      "tau_steps": 35.59544437424006,
+      "energy": -2.915235437727632,
+      "energy_err": 0.025035584289835922,
+      "seconds_per_step_per_chain": 0.0026916807968750335,
+      "exact_evals_per_indep_sample": 71.19088874848012,
+      "speedup_vs_metropolis_exact_evals": 36.86869742637352,
+      "G": [
+        0.999999999842495,
+        0.626407031992785,
+        0.4865303769903289,
+        0.4274302246993006,
+        0.407697584990886
+      ],
+      "G_err": [
+        3.430495871838491e-10,
+        0.005634995788158483,
+        0.008668427979230849,
+        0.01084637635409474,
+        0.011862605183831624
+      ],
+      "test_rmse": 0.048515550792217255,
+      "n_layers": 0,
+      "seconds": 36.34677040000042,
+      "n_measured_steps": 380,
+      "tau_reliable": true
+    },
+    "plain": {
+      "acceptance": 0.001015625,
+      "local_acceptance": 0.466903076171875,
+      "frozen": false,
+      "tau_steps": 188.84298978156554,
+      "energy": -3.005817652916976,
+      "energy_err": 0.05952630619963886,
+      "seconds_per_step_per_chain": 0.010118406929687468,
+      "exact_evals_per_indep_sample": 377.68597956313107,
+      "speedup_vs_metropolis_exact_evals": 6.949464578532509,
+      "G": [
+        0.9999999988663684,
+        0.6409156618148092,
+        0.5167596711132805,
+        0.46920908836093855,
+        0.4636824820607415
+      ],
+      "G_err": [
+        6.826684099369849e-10,
+        0.01303224667519359,
+        0.017149102305793158,
+        0.019577650872240678,
+        0.02188520651243496
+      ],
+      "test_rmse": 0.16364698112010956,
+      "n_layers": 0,
+      "seconds": 133.6289910000005,
+      "n_measured_steps": 380,
+      "tau_reliable": false
+    },
+    "equivariant": {
+      "acceptance": 0.6453125,
+      "local_acceptance": 0.391929931640625,
+      "frozen": false,
+      "tau_steps": 31.103110408221582,
+      "energy": -2.9222213594674025,
+      "energy_err": 0.02167601652099992,
+      "seconds_per_step_per_chain": 0.031171941875000043,
+      "exact_evals_per_indep_sample": 62.206220816443164,
+      "speedup_vs_metropolis_exact_evals": 42.19377583678148,
+      "G": [
+        0.9999999999544731,
+        0.6273544310155281,
+        0.4864905638676594,
+        0.4252941478284905,
+        0.4069798605221213
+      ],
+      "G_err": [
+        2.483344593806386e-10,
+        0.0051944714991985115,
+        0.007772786726220478,
+        0.009262015873376493,
+        0.009868733186552582
+      ],
+      "test_rmse": 0.02126212790608406,
+      "n_layers": 3,
+      "seconds": 417.52714560000004,
+      "n_measured_steps": 380,
+      "tau_reliable": true
+    }
+  },
+  "layers": {
+    "0": {
+      "acceptance": 0.42328125,
+      "test_rmse": 0.048515550792217255
+    },
+    "1": {
+      "acceptance": 0.6661458333333333,
+      "acceptance_err": 0.007610224106731698,
+      "test_rmse": 0.022721942514181137,
+      "seconds": 30.31003409999994
+    },
+    "2": {
+      "acceptance": 0.6713541666666667,
+      "acceptance_err": 0.007580088870376473,
+      "test_rmse": 0.02211369015276432,
+      "seconds": 56.838589400000274
+    },
+    "3": {
+      "acceptance": 0.65390625,
+      "acceptance_err": 0.007676955271618537,
+      "test_rmse": 0.022459909319877625,
+      "seconds": 178.40192300000035
+    },
+    "4": {
+      "acceptance": 0.6486979166666667,
+      "acceptance_err": 0.007703640399914583,
+      "test_rmse": 0.022550879046320915,
+      "seconds": 241.5314658999996
+    },
+    "5": {
+      "acceptance": 0.6596354166666667,
+      "acceptance_err": 0.007646427095683244,
+      "test_rmse": 0.02305813506245613,
+      "seconds": 290.6433457999992
+    },
+    "6": {
+      "acceptance": 0.6674479166666667,
+      "acceptance_err": 0.007602788605792824,
+      "test_rmse": 0.02256132662296295,
+      "seconds": 368.25619540000025
+    }
+  },
+  "proposal_length": {
+    "linear": {
+      "n_local": 256,
+      "acceptance": 0.20708333333333334,
+      "local_acceptance": 0.4009375,
+      "frozen": false,
+      "tau_steps": 31.818369811376094,
+      "energy": -2.9211632638343157,
+      "energy_err": 0.04152245113229463,
+      "seconds_per_step_per_chain": 0.008961920645833364,
+      "exact_evals_per_indep_sample": 63.63673962275219,
+      "speedup_vs_metropolis_exact_evals": 41.245283028986485,
+      "n_measured_steps": 130,
+      "tau_reliable": false
+    },
+    "equivariant": {
+      "n_local": 256,
+      "acceptance": 0.5235416666666667,
+      "local_acceptance": 0.40515380859375,
+      "frozen": false,
+      "tau_steps": 9.978685919050555,
+      "energy": -2.908962704924706,
+      "energy_err": 0.021997527842837067,
+      "seconds_per_step_per_chain": 0.16189519704166666,
+      "exact_evals_per_indep_sample": 19.95737183810111,
+      "speedup_vs_metropolis_exact_evals": 131.51608127937087,
+      "n_measured_steps": 130,
+      "tau_reliable": true
+    }
+  },
+  "total_seconds": 2697.0566388999996
+}

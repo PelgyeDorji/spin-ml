@@ -66,6 +66,28 @@ def integrated_autocorr_time(x: np.ndarray, c: float = 5.0) -> float:
     return float(max(taus[w], 0.5))
 
 
+def integrated_autocorr_time_chains(x: np.ndarray, c: float = 5.0) -> float:
+    """tau_int from several independent chains of equal length, array (n_steps, n_chains).
+
+    Each chain is centred on the grand mean, the autocovariances are averaged over chains, and
+    Sokal's window is applied to the averaged function. Short chains therefore pool their
+    information instead of each giving a noisy estimate.
+    """
+    x = np.asarray(x, dtype=np.float64)
+    n = x.shape[0]
+    xc = x - x.mean()
+    if np.allclose(xc, 0.0):
+        return 0.5
+    nfft = 1 << (2 * n - 1).bit_length()
+    f = np.fft.rfft(xc, n=nfft, axis=0)
+    acov = np.fft.irfft(f * np.conjugate(f), n=nfft, axis=0)[:n].mean(axis=1) / n
+    rho = acov / acov[0]
+    taus = 0.5 + np.cumsum(rho[1:])
+    ok = np.arange(1, n) >= c * taus
+    w = int(np.argmax(ok)) if np.any(ok) else len(taus) - 1
+    return float(max(taus[w], 0.5))
+
+
 def mean_and_error(x: np.ndarray, tau: float | None = None) -> tuple[float, float]:
     """Mean and its autocorrelation-corrected standard error."""
     x = np.asarray(x, dtype=np.float64)

@@ -136,3 +136,29 @@ Honest summary of findings. Every number comes from `results/*.json`, produced b
 * The plain Transformer's failure may partly reflect its small data/parameter ratio. The point stands that, at equal data, the symmetry-respecting models are far better.
 * Two seeds for data efficiency, one per depth; differences below ~0.001 are not meaningful.
 * During the run the session crashed after the 4-layer model. The script was made resumable (each trained model is cached with its info), and the run continued from the saved checkpoints. All recovered test errors reproduce the logged values exactly.
+
+## Module B3: Self-Learning Monte Carlo
+
+**Setup.** SLMC at L = 8, T = 1.5 with the B2 models. Each step makes n_local cheap single-spin Metropolis updates under H_eff, then one accept/reject with the exact energy, A = min(1, exp(−β[ΔE − ΔE_eff])). There are 32 independent chains started from equilibrated test configurations: 400 steps (20 burn-in) for the main comparison, 120 per depth for the depth scan, and 150 for the proposal-length check. τ_int of the energy is pooled over chains and trusted only if one chain covers Sokal's window (n ≥ 5τ) and the pooled data are long (32 n ≥ 50τ); otherwise it is reported as a bound. Cost is counted in exact-energy evaluations: SLMC needs 1 per step, while plain Metropolis needs 1 per single-spin update (N per sweep). That is the regime where the exact energy is expensive. Source: `results/b3_slmc_full.json` (`python scripts/b3_slmc.py`; 45 min).
+
+### Key findings
+1. **SLMC is exact with every model.** Energies agree with the 400k-sweep Metropolis reference (−2.9151 ± 0.0033): linear −2.915 ± 0.025, equivariant −2.922 ± 0.022 (4-sweep proposals: −2.909 ± 0.022). G(r) agrees at every distance within errors.
+2. **Acceptance follows accuracy, except for the plain Transformer.**
+
+   | Effective model | Test RMSE / spin | SLMC acceptance (1 sweep per step) |
+   |---|---|---|
+   | linear | 0.049 | 0.42 |
+   | plain Transformer | 0.164 | **0.001**: in effect, the chain never moves |
+   | equivariant Transformer | 0.021 | **0.65** |
+
+   The plain Transformer's ~13 accepted moves in 12,800 proposals make its τ unmeasurable, so it is reported only as a bound. Its symmetry-breaking errors (B2) are fatal inside an exact sampler.
+3. **The gain shows up when proposals get longer.** With 4 sweeps of cheap updates per step, the linear model's acceptance halves (0.21) and τ does not improve. The equivariant model keeps 0.52 acceptance, and τ drops from 31 to 10 steps. Cost per independent sample in exact energies: plain Metropolis 2,625; linear 71 (≥ 64 with 4-sweep proposals); **equivariant 20, i.e. 131× fewer than Metropolis and ~3× fewer than the best linear setting.**
+4. **Acceptance vs depth saturates after one layer.** 0 layers (linear) 0.42 → 1 layer 0.67 → 2–6 layers 0.65–0.67 (binomial errors ±0.008). Nagai & Tomiya report acceptance rising steadily with depth for their spin-fermion model. **We do not reproduce that trend here.** A plausible reason is that our target's non-linear terms are short-range (biquadratic and 4-spin plaquette), so one attention layer over a 5×5 window already captures most of what can be learned. Accuracy (B2) saturates in the same way.
+5. **In wall-clock time, plain Metropolis wins in this model.** Our exact energy is cheap (24 µs per full sweep in Numba), while a Transformer pass is not. Wall-clock time per independent sample: Metropolis 1.0 ms; SLMC linear 0.19 s; SLMC equivariant (4 sweeps per step) 3.2 s per chain. The exact-evaluation counts above are what matter when each exact energy costs, e.g., a fermion diagonalisation.
+
+![B3](figures/b3_slmc.png)
+
+### Limitations
+* Short chains: 380 measured steps × 32 chains, so τ estimates carry ~10–20% uncertainty. The linear 4-sweep τ is only a bound.
+* The Metropolis cost assumes one exact evaluation per single-spin update. With a cheap local ΔE (as here) Metropolis needs no full evaluations, which is why it wins in wall-clock time.
+* One (L, T); no retraining inside the SLMC loop; the depth trend is measured at a single proposal length.

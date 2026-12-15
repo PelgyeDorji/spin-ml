@@ -55,3 +55,17 @@ def test_jackknife_of_mean_matches_standard_error_for_iid():
     val, err = jackknife([x], np.mean, n_blocks=50)
     assert abs(val - x.mean()) < 1e-12
     assert abs(err - x.std(ddof=1) / np.sqrt(len(x))) / err < 0.3
+
+
+def test_multi_chain_tau_matches_ar1():
+    """64 short AR(1) chains pooled: tau_int = (1 + phi) / (2 (1 - phi))."""
+    from spinml.utils.stats import integrated_autocorr_time_chains
+
+    rng = np.random.default_rng(11)
+    phi, n, k = 0.8, 2000, 64
+    x = np.zeros((n, k))
+    x[0] = rng.normal(size=k) / np.sqrt(1 - phi**2)
+    for t in range(1, n):
+        x[t] = phi * x[t - 1] + rng.normal(size=k)
+    exact = (1 + phi) / (2 * (1 - phi))
+    assert abs(integrated_autocorr_time_chains(x) - exact) / exact < 0.08
