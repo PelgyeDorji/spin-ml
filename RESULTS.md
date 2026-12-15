@@ -94,3 +94,45 @@ Honest summary of findings. Every number comes from `results/*.json`, produced b
 * One model, one seed, one lattice size (L = 16). Sampling is sequential (256 network evaluations per batch), so larger L becomes slow.
 * KL estimates carry MC noise of ±0.001 per spin, so small negative values appear. The KS test rejects at the 5% level at most temperatures with 2,500 samples, consistent with finding 3.
 * The specific-heat peak is slightly overestimated near T_c (1.65 ± 0.04 vs 1.50 ± 0.04 at T = 2.27).
+
+## Module B1: classical Heisenberg model with biquadratic and 4-spin terms
+
+**Setup.** Unit 3D spins on L×L periodic lattices, H = −J1 Σ_nn S·S − J2 Σ_nnn S·S − K Σ_nn (S·S)² − J4 Σ_plaquettes [(S1·S2)(S3·S4) + (S1·S4)(S2·S3) − (S1·S3)(S2·S4)], with J1 = 1, J2 = 0.3, K = 1, J4 = 0.5. Numba Metropolis with symmetric proposals normalise(S + δg), δ tuned in burn-in only. Scan: L = 6, 8, 10, 12 × 9 temperatures × 40,000 sweeps. Reference: L = 8, T = 1.5, 400,000 sweeps. Dataset: 15,000 configurations from 20 independent chains, spaced 42 sweeps (≈ 2τ). Full run: 83 s. Source: `results/b1_heisenberg_full.json` (`python scripts/b1_heisenberg_mc.py`).
+
+### Key findings
+1. **Tests pass at float precision.** The energy is invariant under random rotations and reflections (1e-12), and the local energy change agrees with full recomputation. The sampler reproduces the exact mean energy of a 1D chain with J1 and K terms, where the bond distribution is known exactly, for three parameter sets including an antiferromagnet (`tests/test_heisenberg.py`).
+2. **Mermin–Wagner is visible.** ⟨|m|⟩ decreases with L at every temperature, e.g. at T = 1.5: 0.720 / 0.655 / 0.605 / 0.575 for L = 6 / 8 / 10 / 12. A finite lattice looks magnetised, but there is no long-range order in the limit L → ∞, as the theorem requires for a 2D model with a continuous symmetry.
+3. **Reference point for B2/B3** (L = 8, T = 1.5): e = −2.9151 ± 0.0033, τ_int(E) = 20.5 sweeps, acceptance 0.37, 24 µs per sweep.
+
+*Caveat:* for T ≥ 2.0 the tuned step reaches its cap (δ = 4, nearly a random new direction), and acceptance rises to 0.50–0.70, above the 30–50% target. A larger step can't lower it further. This does not affect correctness.
+
+![B1](figures/b1_heisenberg_observables.png)
+
+## Module B2: effective models (linear vs plain Transformer vs equivariant Transformer)
+
+**Setup.** Training pool 12,000, validation 1,000, test 2,000 configurations (L = 8, T = 1.5). The energy per spin has standard deviation 0.33. 3,000 Adam steps, batch 64, best-validation checkpoint. Learning rates were chosen on validation data: plain 1e-3 (it plateaus at the same error for 3e-4–3e-3, width 32–64, 2–4 layers), equivariant 1e-2. Source: `results/b2_effective_models_full.json` (`python scripts/b2_effective_models.py`; about 1.5 h of CPU in total).
+
+### Key findings
+1. **The equivariant Transformer is the most accurate, with few parameters.**
+
+   | Model | Parameters | Test RMSE / spin | After random rotation |
+   |---|---|---|---|
+   | linear (5 distance shells) | 6 | 0.0485 | 0.0485 |
+   | plain Transformer | 20,419 | 0.164 | 0.165 |
+   | plain + rotation augmentation | 20,419 | 0.162 | 0.163 |
+   | **equivariant Transformer** (3 layers) | 1,122 | **0.0213** | **0.0213** |
+
+   The equivariant model more than halves the linear model's error. The plain Transformer is 3× *worse* than the 6-parameter linear model, despite tuning.
+2. **The rotation test.** Under a random global rotation (exact change: 0), the linear and equivariant predictions change by at most 7e-7 per spin, and 60–65% of them by exactly 0 (float32 rounding). The plain Transformer's predictions change by a median of 0.032 per spin (max 0.22). Rotation augmentation reduces this only to 0.020 (max 0.11) and doesn't improve accuracy.
+3. **Data efficiency.** With 100 training configurations, the equivariant model (0.035) already beats the linear model trained on 12,000 (0.049). The plain Transformer needs all 12,000 to reach 0.166. Equivariant error saturates at ≈ 0.0227 from 3,000 configurations on (2 seeds per point).
+4. **Depth helps once, then saturates.** Test RMSE: 0 layers (linear) 0.0485 → 1 layer 0.0227 → 2–6 layers 0.0221–0.0231. Two separately seeded 3-layer models gave 0.0213 and 0.0225, so the spread across depths 1–6 is within seed noise.
+
+| | |
+|---|---|
+| ![](figures/b2_rotation_test.png) | ![](figures/b2_data_efficiency_and_depth.png) |
+
+### Limitations
+* One (L, T) point for training and testing. The equivariant model works on any lattice size by construction, but its accuracy elsewhere was not tested.
+* The plain Transformer's failure may partly reflect its small data/parameter ratio. The point stands that, at equal data, the symmetry-respecting models are far better.
+* Two seeds for data efficiency, one per depth; differences below ~0.001 are not meaningful.
+* During the run the session crashed after the 4-layer model. The script was made resumable (each trained model is cached with its info), and the run continued from the saved checkpoints. All recovered test errors reproduce the logged values exactly.

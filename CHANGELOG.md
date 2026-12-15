@@ -38,3 +38,18 @@ An honest, day-by-day log of what was done, including what went wrong.
 - `scripts/a3_generative.py`: trains on 19 temperatures and holds out 5 (1.5, 2.25, 2.27, 2.29, 3.0). It validates against unseen MC data with W1/KS and an MC-vs-MC noise floor, thermodynamics, G(r), exact KL divergences in both directions (via Kaufman's log Z), and independence-MH neural Monte Carlo.
 - Full run (L = 16, 52 min): KL(p‖q)/N ≤ 0.006 everywhere; held-out temperatures as good as training ones. Neural-MC energies agree with exact (pull RMS 1.12).
 - **Found in the full run:** generated energies are biased high above T_c (pull RMS 6.6). I added `scripts/a3_boundary_diagnostic.py` to test the hypothesis that the raster-order model can't represent the periodic boundary. Confirmed: interior bonds match MC; bonds across the boundary are too weak by up to 0.20, which explains the energy bias quantitatively. Reported as a finding and a limitation in `RESULTS.md`.
+
+## 2026-12-15: Milestone B1 (classical Heisenberg model)
+
+- `src/spinml/heisenberg/`: Hamiltonian with nearest- and next-nearest-neighbour exchange, biquadratic and 4-spin plaquette terms (Numba); a local energy for single-spin updates; Metropolis with symmetric proposals and burn-in-only step tuning; G(r) and magnetisation.
+- Choice of couplings (J1 = 1, J2 = 0.3, K = 1, J4 = 0.5, T = 1.5) from a small exploration. At this point a linear effective model explains R² ≈ 0.98 of the energy variance, which leaves room for a better model without making the problem trivial.
+- Tests: rotation/reflection invariance, local ΔE vs full recomputation, energy bookkeeping, and an exact 1D-chain check of detailed balance for three parameter sets.
+- `scripts/b1_heisenberg_mc.py`: L = 6–12 scan (|m| shrinks with L at every T, consistent with Mermin–Wagner), a 400k-sweep reference at L = 8, T = 1.5, and a dataset of 15,000 configurations from independent chains spaced 2τ. Fixed two analysis bugs before the full run: a meaningless jackknife line for G(r), and an ad-hoc |m| error formula (now uses τ_int).
+
+## 2026-12-15/16: Milestone B2 (effective models)
+
+- Models: linear shells (least squares), plain Transformer (raw xyz + positional embeddings), and an O(3)-equivariant Transformer (invariant attention, spin-valued messages, normalised residual, linear read-out on effective spins). The equivariant model with 0 layers equals the linear model. Tests: exact rotation/reflection invariance, translation invariance, any L, and a control showing the plain Transformer is *not* invariant.
+- Tuned learning rates on validation data before the full run: plain 1e-3 (plateaus at ~0.165 RMSE regardless of lr, width or depth), equivariant 1e-2 (better than 3e-3: 0.0249 vs 0.0292 validation RMSE).
+- **Bug found:** the rotation-test histogram used log10(diff + 1e-12) on a range starting at −9, so exact zeros (≈60% of the linear/equivariant values) fell outside and were silently dropped. Fixed by putting values ≤ 1e-9 into the first bin; added `--redo-rotation`. Also fixed overlapping labels in the figure.
+- The full run was interrupted by a session crash after the 4-layer model. Made the script resumable (each trained model is cached with its info JSON) and resumed; recovered test errors match the log exactly.
+- Results: equivariant 0.0213 RMSE/spin vs linear 0.0485 vs plain 0.164; rotation change ≤ 7e-7 for equivariant/linear vs median 0.032 for plain; equivariant with 100 training configurations beats linear with 12,000; accuracy saturates after one layer.
