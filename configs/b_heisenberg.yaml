@@ -1,0 +1,29 @@
+# Module B: classical O(3) spins, effective models and Self-Learning Monte Carlo.
+# Run in order:  scripts/b1_heisenberg_mc.py -> b2_effective_models.py -> b3_slmc.py  (each with --quick)
+seed: 20261226
+
+# H = -J1 sum_nn S.S - J2 sum_nnn S.S - K sum_nn (S.S)^2 - J4 sum_plaquettes [ring exchange]
+# Chosen so the non-linear terms clearly matter at T_main: the best LINEAR model of shells
+# up to r = sqrt 8 explains only ~98% of the energy variance (residual ~0.05 per spin).
+couplings: {J1: 1.0, J2: 0.3, K: 1.0, J4: 0.5}
+T_main: 1.5          # temperature of the datasets, models and SLMC runs
+L_main: 8
+
+# B1 observables scan (Mermin-Wagner: |m| should shrink as L grows, at every T > 0)
+scan_sizes: [6, 8, 10, 12]
+scan_temperatures: [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
+
+full:
+  scan_sweeps: 40000
+  n_chains: 20            # independent chains feeding the datasets
+  n_train_pool: 12000     # training configs (B2 uses subsets of this)
+  n_val: 1000
+  n_test: 2000
+  n_reference_sweeps: 400000   # long plain-Metropolis reference run for B3
+quick:
+  scan_sweeps: 4000
+  n_chains: 8
+  n_train_pool: 1500
+  n_val: 300
+  n_test: 400
+  n_reference_sweeps: 40000
