@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>spin-ml · Symmetry-aware machine learning for lattice spin systems</title>
-<meta name="description" content="Physics simulations as training data, and the symmetries of physics built into the models. Live Ising simulator, interactive results, a CNN running in your browser, and a 3D Heisenberg spin demo.">
+<meta name="description" content="Physics simulations as training data, and the symmetries of physics built into the models. Live Ising simulator, interactive results, a CNN and two Transformers running in your browser, and a 3D Heisenberg spin demo.">
 <meta property="og:title" content="spin-ml · Symmetry-aware machine learning for lattice spin systems">
-<meta property="og:description" content="Ising Monte Carlo validated against exact results, CNN phase classification with Z2 symmetry, and (in progress) generative models and equivariant Transformers for Self-Learning Monte Carlo.">
+<meta property="og:description" content="Ising Monte Carlo validated against exact results, CNN phase classification with Z2 symmetry, a temperature-conditioned generative model, and an O(3)-equivariant Transformer for Self-Learning Monte Carlo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,8 +21,10 @@
     <div class="navlinks">
       <a href="#a1">Simulator</a>
       <a href="#playground">Playground</a>
-      <a href="#a2">Phase classifier</a>
-      <a href="#module-b">Module B</a>
+      <a href="#a2">Classifier</a>
+      <a href="#a3">Generative</a>
+      <a href="#module-b">3D spins</a>
+      <a href="#b-results">SLMC</a>
       <a href="#roadmap">Roadmap</a>
     </div>
     <a class="btn btn-small btn-ghost-light" href="{{REPO_URL}}">GitHub</a>
@@ -33,7 +35,7 @@
 <header class="hero dark" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Research project · work in progress · updated {{BUILD_DATE}}</p>
+      <p class="eyebrow">Research project · updated {{BUILD_DATE}}</p>
       <h1>Symmetry-aware machine learning for lattice spin systems</h1>
       <p class="lede">Physics simulations as training data, and the symmetries of physics built into the models. Two small, fully reproducible studies: generative modelling of the 2D Ising magnet, and a rotation-equivariant Transformer for Self-Learning Monte Carlo of classical Heisenberg spins.</p>
       <p class="byline">Pelgye Dorji · Undergraduate, Computer Science (AI &amp; Data Science)</p>
@@ -71,7 +73,7 @@
           <p class="module-tag">Module A · Ising model</p>
           <h3>From simulation to generative model</h3>
           <p>Simulate a 2D magnet, validate against Onsager's exact solution, then train models on the data: a CNN that locates the phase transition, and a temperature-conditioned generative model checked statistically against Monte Carlo, the way mock catalogues are checked against simulations.</p>
-          <div class="chips"><span class="chip done">A1 simulator</span><span class="chip done">A2 classifier</span><span class="chip next">A3 generative model</span></div>
+          <div class="chips"><span class="chip done">A1 simulator</span><span class="chip done">A2 classifier</span><span class="chip done">A3 generative model</span></div>
         </div>
       </article>
       <article class="module-card">
@@ -80,7 +82,7 @@
           <p class="module-tag">Module B · Heisenberg spins</p>
           <h3>Equivariant Transformer for Self-Learning Monte Carlo</h3>
           <p>A simplified, classical-spin replication of Nagai &amp; Tomiya (2024): linear, plain-Transformer and O(3)-equivariant-Transformer effective models inside Self-Learning Monte Carlo, including acceptance rate versus number of layers.</p>
-          <div class="chips"><span class="chip">B1 model</span><span class="chip">B2 Transformers</span><span class="chip">B3 SLMC</span></div>
+          <div class="chips"><span class="chip done">B1 model</span><span class="chip done">B2 Transformers</span><span class="chip done">B3 SLMC</span></div>
         </div>
       </article>
     </div>
@@ -262,37 +264,151 @@
   </div>
 </section>
 
+<!-- ======================================================================= A3 -->
+<section class="section alt" id="a3">
+  <div class="wrap">
+    <p class="kicker">Module A · Milestone 3</p>
+    <h2>A generative model of the Ising magnet, checked like a mock catalogue</h2>
+    <p class="section-lede">A temperature-conditioned gated PixelCNN (after van den Oord et al., 2016) learns p(s | T) on 16 × 16 lattices, one spin at a time, so it gives <em>exact</em> probabilities. It is symmetrised so that s and −s are always equally likely. Five temperatures, including three right at T<sub>c</sub>, are <b>never shown in training</b>. Each sample set is then compared with Monte Carlo the way a mock catalogue is compared with simulations: distributions, thermodynamics, correlations, and an exact distance to the true Boltzmann distribution.</p>
+
+    <div class="stats" id="a3-stats" aria-live="polite">
+      <div class="stat"><div class="stat-v mono" id="a3-s1">–</div><div class="stat-k" id="a3-s1k">mean KL(p‖q) per spin on held-out temperatures</div></div>
+      <div class="stat"><div class="stat-v mono" id="a3-s2">–</div><div class="stat-k" id="a3-s2k">worst temperature</div></div>
+      <div class="stat"><div class="stat-v mono" id="a3-s3">–</div><div class="stat-k" id="a3-s3k">neural-MC acceptance</div></div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-head">
+        <div><h3>Thermodynamics: generated samples vs Monte Carlo</h3><p class="card-sub">Hollow markers: temperatures the model never saw. Line: exact finite-lattice energy (Kaufman).</p></div>
+        <div class="segmented" id="a3-tabs">
+          <button data-view="energy" aria-selected="true">Energy</button>
+          <button data-view="specific_heat">Specific heat</button>
+          <button data-view="abs_m">|m|</button>
+          <button data-view="susceptibility">Susceptibility</button>
+        </div>
+      </div>
+      <div id="a3-thermo" class="chart"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card chart-card">
+        <h3>Exact distance to the true distribution</h3>
+        <p class="card-sub">KL(p‖q) per spin, from the exact log-likelihood and Kaufman's exact entropy. 0 means identical; error bars from MC noise.</p>
+        <div id="a3-kl" class="chart"></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Using the model inside Monte Carlo</h3>
+        <p class="card-sub">Independence Metropolis–Hastings: propose a whole lattice from the model, accept with the exact Boltzmann ratio. The answer stays exact; acceptance measures quality.</p>
+        <div id="a3-nmc" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Look at the samples</h3><p class="card-sub" id="a3-gal-sub">Top: generated. Bottom: Monte Carlo (never used in training).</p></div>
+        <div class="gal-controls">
+          <label for="a3-T">T = <span class="mono" id="a3-T-val">2.27</span> <span class="pill" id="a3-T-tag"></span></label>
+          <input type="range" id="a3-T" min="0" max="23" step="1" value="12">
+          <button type="button" class="btn btn-small" id="a3-shuffle">Other samples</button>
+        </div>
+      </div>
+      <div class="gallery">
+        <p class="gal-label">Generated</p><div class="gal-row" id="a3-gal-gen"></div>
+        <p class="gal-label">Monte Carlo</p><div class="gal-row" id="a3-gal-mc"></div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Diagnosis: what is the model getting wrong?</h3>
+      <p class="card-sub">Generated energies are a little too high above T<sub>c</sub> (up to 13σ). Splitting the bonds shows why: the model writes spins in reading order, so the first row can never "see" the last row, which is its neighbour on the periodic lattice.</p>
+      <img class="fig" src="figures/a3_boundary_diagnostic.png" alt="Mean bond correlation vs temperature. Interior bonds: generated and Monte Carlo agree. Bonds across the periodic boundary: generated values are up to 0.2 lower above Tc." loading="lazy">
+    </div>
+
+    <div class="takeaways">
+      <div><b>Close to the truth, measured exactly.</b> With Kaufman's exact partition function, the KL divergence to the Boltzmann distribution is at most ~0.006 nats per spin, and consistent with 0 below T = 2.</div>
+      <div><b>Unseen temperatures are fine.</b> Held-out temperatures, including the critical window, are as good as the training ones. Conditioning on T interpolates.</div>
+      <div><b>A specific flaw, found and explained.</b> Small KL, yet 13σ energy bias: bonds across the periodic boundary are too weak. Neural MC removes the bias exactly (energy pull RMS 1.1).</div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================= MODULE B -->
 <section class="section dark" id="module-b">
   <div class="wrap">
-    <p class="kicker light">Module B · preview</p>
-    <h2>Heisenberg spins and rotation symmetry</h2>
-    <p class="section-lede light">In Module B every spin is a 3D arrow. The energy depends only on dot products S<sub>i</sub>·S<sub>j</sub>, so rotating <em>every</em> spin by the same rotation leaves it exactly unchanged. That is O(3) symmetry. An equivariant Transformer builds this in; a plain Transformer has to learn it. The simulation below is live; the model comparison arrives with Module B.</p>
+    <p class="kicker light">Module B · Milestones 1–2</p>
+    <h2>3D spins, rotation symmetry, and two Transformers</h2>
+    <p class="section-lede light">Every spin is now a 3D arrow. The energy depends only on dot products S<sub>i</sub>·S<sub>j</sub>, so rotating <em>every</em> spin by the same rotation leaves it exactly unchanged (O(3) symmetry). Below, the real simulation runs live, and <b>both trained effective models run in your browser</b> on the same spins. The equivariant Transformer builds the symmetry in; the plain Transformer has to learn it from data. Press the rotation button and watch what each prediction does.</p>
 
     <div class="b-grid">
       <div class="b-view" id="b-view" aria-label="3D view of Heisenberg spins; drag to orbit"></div>
       <div class="b-panel">
-        <div class="formula mono">H = −J Σ S<sub>i</sub>·S<sub>j</sub> − K Σ (S<sub>i</sub>·S<sub>j</sub>)²<span class="formula-note">8 × 8 lattice · J = 1, K = 0.3 (preview values)</span></div>
+        <div class="formula mono">H = −J<sub>1</sub>ΣS<sub>i</sub>·S<sub>j</sub> − J<sub>2</sub>Σ<sub>diag</sub>S<sub>i</sub>·S<sub>j</sub> − KΣ(S<sub>i</sub>·S<sub>j</sub>)² − J<sub>4</sub>Σ<sub>□</sub>(4-spin)<span class="formula-note">8 × 8 lattice · J<sub>1</sub> = 1, J<sub>2</sub> = 0.3, K = 1, J<sub>4</sub> = 0.5 · models trained at T = 1.5</span></div>
         <div class="control">
-          <label for="b-T">Temperature <span class="mono" id="b-T-val">0.60</span></label>
-          <input type="range" id="b-T" min="0.1" max="2.0" step="0.01" value="0.6">
+          <label for="b-T">Temperature <span class="mono" id="b-T-val">1.50</span></label>
+          <input type="range" id="b-T" min="0.3" max="3.0" step="0.01" value="1.5">
         </div>
         <div class="control buttons">
           <button type="button" class="btn btn-small btn-accent" id="b-rotate">Apply random global rotation</button>
           <button type="button" class="btn btn-small btn-ghost-light" id="b-random">Randomise</button>
           <button type="button" class="btn btn-small btn-ghost-light" id="b-pause" aria-pressed="false">Pause</button>
         </div>
-        <div class="b-readout">
-          <div><span class="ro-k">Exact energy</span><span class="ro-v mono" id="b-E">–</span></div>
-          <div><span class="ro-k">Change under the last rotation</span><span class="ro-v mono" id="b-dE">–</span></div>
-        </div>
-        <div class="coming">
-          <p class="coming-tag">Coming in Module B (January 2027)</p>
-          <div class="coming-row"><span>Equivariant Transformer prediction</span><span class="mono">unchanged by design</span></div>
-          <div class="coming-row"><span>Plain Transformer prediction</span><span class="mono">must learn it</span></div>
-          <p class="note light">The key experiment: rotate test configurations and measure each model's error. Expected ~1e-6 for the equivariant model; to be measured, not assumed.</p>
-        </div>
+        <table class="b-table" aria-live="polite">
+          <thead><tr><th>energy per spin</th><th>now</th><th>change under last rotation</th></tr></thead>
+          <tbody>
+            <tr><td>exact</td><td class="mono" id="b-E">–</td><td class="mono" id="b-dE">–</td></tr>
+            <tr><td><span class="kdot" style="--c:#8b7bff"></span>equivariant Transformer</td><td class="mono" id="b-Eq">–</td><td class="mono" id="b-dEq">–</td></tr>
+            <tr><td><span class="kdot" style="--c:#f6a35c"></span>plain Transformer</td><td class="mono" id="b-Pl">–</td><td class="mono" id="b-dPl">–</td></tr>
+          </tbody>
+        </table>
+        <p class="note light">Model predictions are recomputed a few times per second. Both were trained at T = 1.5 only; far from it (or after "Randomise") they are outside their training data.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="b-results">
+  <div class="wrap">
+    <p class="kicker">Module B · Milestones 2–3</p>
+    <h2>Effective models and Self-Learning Monte Carlo</h2>
+    <p class="section-lede">Three effective models are trained on 12,000 Monte Carlo configurations (L = 8, T = 1.5): a 6-parameter <b>linear</b> model (classic SLMC), a 20k-parameter <b>plain Transformer</b> on raw spin components, and a ~1k-parameter <b>equivariant Transformer</b> whose attention uses only S<sub>i</sub>·S<sub>j</sub> (after Nagai &amp; Tomiya, 2024). Each is then used inside Self-Learning Monte Carlo, whose accept/reject step with the exact energy keeps the samples exact whatever the model.</p>
+
+    <div class="stats" id="b-stats" aria-live="polite">
+      <div class="stat"><div class="stat-v mono" id="b-s1">–</div><div class="stat-k" id="b-s1k"></div></div>
+      <div class="stat"><div class="stat-v mono" id="b-s2">–</div><div class="stat-k" id="b-s2k"></div></div>
+      <div class="stat"><div class="stat-v mono" id="b-s3">–</div><div class="stat-k" id="b-s3k"></div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card chart-card">
+        <h3>Rotation test</h3>
+        <p class="card-sub">Change in predicted energy per spin when a test configuration is rotated. The exact answer is 0. Left-most bin: ≤ 10<sup>−9</sup>, including exactly 0.</p>
+        <div id="b-rot" class="chart"></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Accuracy vs amount of training data</h3>
+        <p class="card-sub">Test RMSE of energy per spin (mean over 2 seeds). The spread of the energies themselves is the dotted line.</p>
+        <div id="b-eff" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card chart-card">
+        <h3>SLMC acceptance vs number of attention layers</h3>
+        <p class="card-sub">0 layers = the linear model. Nagai &amp; Tomiya report acceptance rising steadily with depth. Here it jumps with the first layer and then stays flat (within ±0.008), like the test error.</p>
+        <div id="b-layers" class="chart"></div>
+      </div>
+      <div class="card span-all">
+        <h3>Self-Learning Monte Carlo, side by side</h3>
+        <p class="card-sub" id="b-slmc-sub"></p>
+        <div class="table-wrap"><table class="data-table" id="b-slmc-table"></table></div>
+        <p class="note" id="b-slmc-note"></p>
+      </div>
+    </div>
+
+    <div class="takeaways" id="b-takeaways">
+      <div><b>Built-in symmetry wins, with less.</b> 1,122 parameters with rotation symmetry built in beat 20k without it by 8× in accuracy, and beat the linear model trained on 120× more data.</div>
+      <div><b>Accuracy becomes acceptance.</b> SLMC is exact with every model: energies and G(r) match Metropolis. A better model keeps more proposals: 65% vs 42%. The plain Transformer's 0.1% means its chain almost never moves.</div>
+      <div><b>Two honest negatives.</b> Depth beyond one layer doesn't help here, unlike in Nagai &amp; Tomiya. And with a cheap exact energy, plain Metropolis is faster in wall-clock time; SLMC wins (~130× fewer exact energies) only when the exact energy is the expensive part.</div>
     </div>
   </div>
 </section>
@@ -305,10 +421,11 @@
     <ol class="timeline">
       <li class="done"><span class="tl-dot"></span><div><b>A1 · Ising Monte Carlo</b><span>Metropolis + Wolff, validated against exact solutions</span><em>done · 14 Dec</em></div></li>
       <li class="done"><span class="tl-dot"></span><div><b>A2 · CNN phase classifier</b><span>Z2 symmetry: plain vs augmented vs invariant</span><em>done · 15 Dec</em></div></li>
-      <li class="next"><span class="tl-dot"></span><div><b>A3 · Generative model</b><span>Temperature-conditioned autoregressive model, validated statistically against MC</span><em>next · target 21 Dec</em></div></li>
-      <li><span class="tl-dot"></span><div><b>B1 · Heisenberg model</b><span>Biquadratic coupling, O(3) invariance tests</span><em>late Dec</em></div></li>
-      <li><span class="tl-dot"></span><div><b>B2 · Effective models</b><span>Linear vs plain vs equivariant Transformer; rotation test</span><em>early Jan</em></div></li>
-      <li><span class="tl-dot"></span><div><b>B3 · Self-Learning Monte Carlo</b><span>Acceptance, autocorrelation, acceptance vs number of layers</span><em>by 8 Jan</em></div></li>
+      <li class="done"><span class="tl-dot"></span><div><b>A3 · Generative model</b><span>Temperature-conditioned PixelCNN, exact KL to the Boltzmann distribution, neural MC</span><em>done · 15 Dec</em></div></li>
+      <li class="done"><span class="tl-dot"></span><div><b>B1 · Heisenberg model</b><span>4 interaction terms, O(3) invariance and detailed-balance tests, Mermin–Wagner check</span><em>done · 15 Dec</em></div></li>
+      <li class="done"><span class="tl-dot"></span><div><b>B2 · Effective models</b><span>Linear vs plain vs equivariant Transformer; rotation test; data efficiency</span><em>done · 15 Dec</em></div></li>
+      <li class="done"><span class="tl-dot"></span><div><b>B3 · Self-Learning Monte Carlo</b><span>Acceptance, autocorrelation, cost, acceptance vs number of layers</span><em>done · 15 Dec</em></div></li>
+      <li class="next"><span class="tl-dot"></span><div><b>Next</b><span>Larger lattices, SLMC-in-the-loop retraining, a Hamiltonian whose exact energy is genuinely expensive</span><em>future work</em></div></li>
     </ol>
   </div>
 </section>
@@ -319,13 +436,13 @@
     <div>
       <p class="kicker">Reproduce</p>
       <h2>Every number comes from a script</h2>
-      <p>Runs on a laptop CPU with fixed seeds. Each experiment has a <code>--quick</code> mode. The browser simulator and CNN on this page are checked against the exact solution and against PyTorch on every deploy.</p>
+      <p>Runs on a laptop CPU with fixed seeds. Each experiment has a <code>--quick</code> mode. The browser simulators, the CNN and both Transformers on this page are checked against exact results and against PyTorch on every deploy.</p>
 <pre class="code">python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install -e .
 .venv\Scripts\python -m pytest
-.venv\Scripts\python scripts\a1_ising_mc.py
-.venv\Scripts\python scripts\a2_phase_classifier.py</pre>
+.venv\Scripts\python scripts\run_all.py --quick   # every milestone, ~10 min
+.venv\Scripts\python scripts\run_all.py           # full runs</pre>
     </div>
     <div>
       <p class="kicker">References</p>
@@ -337,9 +454,12 @@
         <li>U. Wolff, <i>Phys. Rev. Lett.</i> 62, 361 (1989).</li>
         <li>J. Carrasquilla &amp; R. G. Melko, <i>Nature Physics</i> 13, 431 (2017).</li>
         <li>J. Liu, Y. Qi, Z. Y. Meng, L. Fu, <i>Phys. Rev. B</i> 95, 041101(R) (2017).</li>
+        <li>N. D. Mermin &amp; H. Wagner, <i>Phys. Rev. Lett.</i> 17, 1133 (1966).</li>
+        <li>A. van den Oord et al., <i>NeurIPS</i> 29 (2016), arXiv:1606.05328.</li>
         <li>Y. Nagai &amp; A. Tomiya, <i>J. Phys. Soc. Jpn.</i> 93, 114007 (2024), arXiv:2306.11527.</li>
+        <li>A. Tomiya &amp; Y. Nagai, <i>PoS</i> LATTICE2023, 001 (2024), arXiv:2310.13222.</li>
       </ol>
-      <p class="note">Citation details are being verified against the publishers; status in <a href="{{REPO_URL}}/blob/main/docs/references.md">references.md</a>.</p>
+      <p class="note">Checked against DOI/arXiv records on 15 Dec 2026; full list in <a href="{{REPO_URL}}/blob/main/docs/references.md">references.md</a>.</p>
     </div>
   </div>
 </section>

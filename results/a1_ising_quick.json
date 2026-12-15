@@ -1,7 +1,7 @@
 {
   "mode": "quick",
   "seed": 20261214,
-  "git_commit": "unknown",
+  "git_commit": "9396858",
   "temperatures": [
     1.0,
     1.25,
@@ -61,7 +61,7 @@
         "T": 1.0,
         "spacing": 1,
         "tau_pilot": 0.5,
-        "seconds": 0.277828899999804,
+        "seconds": 0.23950419999891892,
         "energy_exact_finite": -1.997160204103565,
         "specific_heat_exact_finite": 0.023379520541766396
       },
@@ -83,7 +83,7 @@
         "T": 1.25,
         "spacing": 2,
         "tau_pilot": 0.5335545316315716,
-        "seconds": 0.05203270000129123,
+        "seconds": 0.030597200000556768,
         "energy_exact_finite": -1.9848513263864829,
         "specific_heat_exact_finite": 0.08300085596602004
       },
@@ -105,7 +105,7 @@
         "T": 1.5,
         "spacing": 2,
         "tau_pilot": 0.6438061365149628,
-        "seconds": 0.05480880000141042,
+        "seconds": 0.03240119999827584,
         "energy_exact_finite": -1.9511154307649823,
         "specific_heat_exact_finite": 0.19729617445957753
       },
@@ -127,7 +127,7 @@
         "T": 1.75,
         "spacing": 2,
         "tau_pilot": 0.6977660523212725,
-        "seconds": 0.0583504999995057,
+        "seconds": 0.035572099999626516,
         "energy_exact_finite": -1.8798984734225141,
         "specific_heat_exact_finite": 0.3885178945002197
       },
@@ -149,7 +149,7 @@
         "T": 1.9,
         "spacing": 2,
         "tau_pilot": 0.9030194946459613,
-        "seconds": 0.057454199999483535,
+        "seconds": 0.03992370000014489,
         "energy_exact_finite": -1.8092816306713997,
         "specific_heat_exact_finite": 0.5627255571334993
       },
@@ -171,7 +171,7 @@
         "T": 2.0,
         "spacing": 2,
         "tau_pilot": 0.9556370017220935,
-        "seconds": 0.04471009999906528,
+        "seconds": 0.03799869999966177,
         "energy_exact_finite": -1.7456831696516237,
         "specific_heat_exact_finite": 0.7141227276186157
       },
@@ -193,7 +193,7 @@
         "T": 2.05,
         "spacing": 4,
         "tau_pilot": 1.9012767659915837,
-        "seconds": 0.053868899998633424,
+        "seconds": 0.0371541000004072,
         "energy_exact_finite": -1.7078586180718778,
         "specific_heat_exact_finite": 0.7997346429744883
       },
@@ -215,7 +215,7 @@
         "T": 2.1,
         "spacing": 3,
         "tau_pilot": 1.1115913860619793,
-        "seconds": 0.05386510000062117,
+        "seconds": 0.037510500000280445,
         "energy_exact_finite": -1.6656485787247541,
         "specific_heat_exact_finite": 0.8889505206522076
       },
@@ -237,7 +237,7 @@
         "T": 2.15,
         "spacing": 3,
         "tau_pilot": 1.2790593814247775,
-        "seconds": 0.037897300000622636,
+        "seconds": 0.03625069999907282,
         "energy_exact_finite": -1.61897773566233,
         "specific_heat_exact_finite": 0.9772560598623512
       },
@@ -259,7 +259,7 @@
         "T": 2.2,
         "spacing": 3,
         "tau_pilot": 1.4794810836843997,
-        "seconds": 0.036513700000796234,
+        "seconds": 0.03553550000106043,
         "energy_exact_finite": -1.568041762090022,
         "specific_heat_exact_finite": 1.058400715554923
       },
@@ -281,7 +281,7 @@
         "T": 2.225,
         "spacing": 4,
         "tau_pilot": 1.762838825044276,
-        "seconds": 0.03639340000154334,
+        "seconds": 0.03439040000012028,
         "energy_exact_finite": -1.5411277740851046,
         "specific_heat_exact_finite": 1.094043394222512
       },
@@ -303,7 +303,7 @@
         "T": 2.25,
         "spacing": 2,
         "tau_pilot": 0.9611398917656304,
-        "seconds": 0.05873379999866302,
+        "seconds": 0.05410670000128448,
         "energy_exact_finite": -1.5133769884323465,
         "specific_heat_exact_finite": 1.1252009935588707
       },
@@ -325,7 +325,7 @@
         "T": 2.27,
         "spacing": 2,
         "tau_pilot": 0.7918107316953761,
-        "seconds": 0.06363339999916207,
+        "seconds": 0.05289030000130879,
         "energy_exact_finite": -1.4906555133253894,
         "specific_heat_exact_finite": 1.1463496008350176
       },
@@ -347,7 +347,7 @@
         "T": 2.29,
         "spacing": 2,
         "tau_pilot": 0.9648281432691538,
-        "seconds": 0.05871130000014091,
+        "seconds": 0.052327499999591964,
         "energy_exact_finite": -1.467547989414397,
         "specific_heat_exact_finite": 1.1637521098764358
       },
@@ -369,7 +369,7 @@
         "T": 2.31,
         "spacing": 2,
         "tau_pilot": 0.9497255315012001,
-        "seconds": 0.06275730000015756,
+        "seconds": 0.0511302999984764,
         "energy_exact_finite": -1.444132311340107,
         "specific_heat_exact_finite": 1.1771240828833593
       },
@@ -391,7 +391,7 @@
         "T": 2.35,
         "spacing": 2,
         "tau_pilot": 0.9330520001798295,
-        "seconds": 0.07432580000022426,
+        "seconds": 0.04979509999975562,
         "energy_exact_finite": -1.39671075188863,
         "specific_heat_exact_finite": 1.1910582675558667
       },
@@ -413,7 +413,7 @@
         "T": 2.4,
         "spacing": 2,
         "tau_pilot": 0.9904949494609846,
-        "seconds": 0.06711340000038035,
+        "seconds": 0.047536599999148166,
         "energy_exact_finite": -1.33721992760516,
         "specific_heat_exact_finite": 1.1841487917533626
       },
@@ -435,7 +435,7 @@
         "T": 2.45,
         "spacing": 2,
         "tau_pilot": 0.9908058900973102,
-        "seconds": 0.05462279999846942,
+        "seconds": 0.04699339999933727,
         "energy_exact_finite": -1.2787123125745925,
         "specific_heat_exact_finite": 1.152344262863884
       },
@@ -457,7 +457,7 @@
         "T": 2.5,
         "spacing": 3,
         "tau_pilot": 1.2085596785099788,
-        "seconds": 0.054444100000182516,
+        "seconds": 0.04303100000106497,
         "energy_exact_finite": -1.2223206434680556,
         "specific_heat_exact_finite": 1.1004756448329547
       },
@@ -479,7 +479,7 @@
         "T": 2.6,
         "spacing": 2,
         "tau_pilot": 0.8552394391061238,
-        "seconds": 0.06785250000029919,
+        "seconds": 0.04831389999890234,
         "energy_exact_finite": -1.1189710280579135,
         "specific_heat_exact_finite": 0.9614400367228847
       },
@@ -501,7 +501,7 @@
         "T": 2.75,
         "spacing": 2,
         "tau_pilot": 0.7363369616658779,
-        "seconds": 0.06046060000153375,
+        "seconds": 0.04890470000100322,
         "energy_exact_finite": -0.9915169523588839,
         "specific_heat_exact_finite": 0.7424217846557275
       },
@@ -523,7 +523,7 @@
         "T": 3.0,
         "spacing": 2,
         "tau_pilot": 0.6980159212074434,
-        "seconds": 0.05870580000009795,
+        "seconds": 0.04979079999975511,
         "energy_exact_finite": -0.8413154284292456,
         "specific_heat_exact_finite": 0.48396651501173926
       },
@@ -545,7 +545,7 @@
         "T": 3.25,
         "spacing": 2,
         "tau_pilot": 0.6440482705545342,
-        "seconds": 0.0782058999993751,
+        "seconds": 0.05343349999930069,
         "energy_exact_finite": -0.7396949944782348,
         "specific_heat_exact_finite": 0.34301987049606314
       },
@@ -567,7 +567,7 @@
         "T": 3.5,
         "spacing": 2,
         "tau_pilot": 0.6297148639893384,
-        "seconds": 0.07512839999981225,
+        "seconds": 0.04889249999905587,
         "energy_exact_finite": -0.6649053814589134,
         "specific_heat_exact_finite": 0.2619840734375165
       }
@@ -591,7 +591,7 @@
         "T": 1.0,
         "spacing": 1,
         "tau_pilot": 0.5,
-        "seconds": 0.1567460000005667,
+        "seconds": 0.08035910000035074,
         "energy_exact_finite": -1.997160204103565,
         "specific_heat_exact_finite": 0.023379609359608367
       },
@@ -613,7 +613,7 @@
         "T": 1.25,
         "spacing": 2,
         "tau_pilot": 0.508545760935752,
-        "seconds": 0.16824059999999008,
+        "seconds": 0.09259329999986221,
         "energy_exact_finite": -1.984851330683046,
         "specific_heat_exact_finite": 0.08300075649003703
       },
@@ -635,7 +635,7 @@
         "T": 1.5,
         "spacing": 2,
         "tau_pilot": 0.5321925527152351,
-        "seconds": 0.14076070000010077,
+        "seconds": 0.10517970000000787,
         "energy_exact_finite": -1.9511165729846345,
         "specific_heat_exact_finite": 0.1972745719866806
       },
@@ -657,7 +657,7 @@
         "T": 1.75,
         "spacing": 2,
         "tau_pilot": 0.6271063851514443,
-        "seconds": 0.1262245999987499,
+        "seconds": 0.11348920000091312,
         "energy_exact_finite": -1.8799559451165846,
         "specific_heat_exact_finite": 0.3878193512361706
       },
@@ -679,7 +679,7 @@
         "T": 1.9,
         "spacing": 3,
         "tau_pilot": 1.0132823355093872,
-        "seconds": 0.16325370000049588,
+        "seconds": 0.11327069999970263,
         "energy_exact_finite": -1.8094863778905788,
         "specific_heat_exact_finite": 0.5622550932071418
       },
@@ -701,7 +701,7 @@
         "T": 2.0,
         "spacing": 3,
         "tau_pilot": 1.0350242610025235,
-        "seconds": 0.11831170000004931,
+        "seconds": 0.11348910000015167,
         "energy_exact_finite": -1.7455306682623293,
         "specific_heat_exact_finite": 0.7255089640167967
       },
@@ -723,7 +723,7 @@
         "T": 2.05,
         "spacing": 3,
         "tau_pilot": 1.0736068786310504,
-        "seconds": 0.13035110000055283,
+        "seconds": 0.11189269999886164,
         "energy_exact_finite": -1.706698364056791,
         "specific_heat_exact_finite": 0.8311756518032689
       },
@@ -745,7 +745,7 @@
         "T": 2.1,
         "spacing": 3,
         "tau_pilot": 1.1399135729744598,
-        "seconds": 0.15470009999989998,
+        "seconds": 0.10684869999931834,
         "energy_exact_finite": -1.6620242758391688,
         "specific_heat_exact_finite": 0.9601265864492727
       },
@@ -767,7 +767,7 @@
         "T": 2.15,
         "spacing": 4,
         "tau_pilot": 1.732161345155363,
-        "seconds": 0.14632979999987583,
+        "seconds": 0.10304520000136108,
         "energy_exact_finite": -1.6102328550204879,
         "specific_heat_exact_finite": 1.11589388291565
       },
@@ -789,7 +789,7 @@
         "T": 2.2,
         "spacing": 2,
         "tau_pilot": 0.9954308263668599,
-        "seconds": 0.21320659999946656,
+        "seconds": 0.16998749999947904,
         "energy_exact_finite": -1.5501059960065786,
         "specific_heat_exact_finite": 1.29053564207934
       },
@@ -811,7 +811,7 @@
         "T": 2.225,
         "spacing": 3,
         "tau_pilot": 1.3576642400908225,
-        "seconds": 0.2219889999996667,
+        "seconds": 0.164157699999123,
         "energy_exact_finite": -1.5167620589562334,
         "specific_heat_exact_finite": 1.3759794409233677
       },
@@ -833,7 +833,7 @@
         "T": 2.25,
         "spacing": 3,
         "tau_pilot": 1.2060057260831045,
-        "seconds": 0.2246513000009145,
+        "seconds": 0.15596089999962715,
         "energy_exact_finite": -1.4813869657570586,
         "specific_heat_exact_finite": 1.4517978852024025
       },
@@ -855,7 +855,7 @@
         "T": 2.27,
         "spacing": 3,
         "tau_pilot": 1.2572269834994145,
-        "seconds": 0.18367469999975583,
+        "seconds": 0.14945880000050238,
         "energy_exact_finite": -1.4518431767973625,
         "specific_heat_exact_finite": 1.5004208790088513
       },
@@ -877,7 +877,7 @@
         "T": 2.29,
         "spacing": 4,
         "tau_pilot": 1.5173671766857517,
-        "seconds": 0.1937835000007908,
+        "seconds": 0.14254489999984798,
         "energy_exact_finite": -1.4214681390734005,
         "specific_heat_exact_finite": 1.534368175866416
       },
@@ -899,7 +899,7 @@
         "T": 2.31,
         "spacing": 3,
         "tau_pilot": 1.4697092549230555,
-        "seconds": 0.16871179999907326,
+        "seconds": 0.14276459999928193,
         "energy_exact_finite": -1.3905851093620745,
         "specific_heat_exact_finite": 1.5508582613828068
       },
@@ -921,7 +921,7 @@
         "T": 2.35,
         "spacing": 3,
         "tau_pilot": 1.4150858232692585,
-        "seconds": 0.16473219999897992,
+        "seconds": 0.11803429999963555,
         "energy_exact_finite": -1.328770175051952,
         "specific_heat_exact_finite": 1.5274841358572628
       },
@@ -943,7 +943,7 @@
         "T": 2.4,
         "spacing": 3,
         "tau_pilot": 1.4899852793148574,
-        "seconds": 0.20723679999900924,
+        "seconds": 0.14304469999842695,
         "energy_exact_finite": -1.2550431990387967,
         "specific_heat_exact_finite": 1.408169343091058
       },
@@ -965,7 +965,7 @@
         "T": 2.45,
         "spacing": 3,
         "tau_pilot": 1.302594669459869,
-        "seconds": 0.2167845000003581,
+        "seconds": 0.14711410000018077,
         "energy_exact_finite": -1.1888091408895907,
         "specific_heat_exact_finite": 1.2373613873995661
       },
@@ -987,7 +987,7 @@
         "T": 2.5,
         "spacing": 3,
         "tau_pilot": 1.0442981516773797,
-        "seconds": 0.22064099999988684,
+        "seconds": 0.14981649999936053,
         "energy_exact_finite": -1.131317985980651,
         "specific_heat_exact_finite": 1.0649769954795831
       },
@@ -1009,7 +1009,7 @@
         "T": 2.6,
         "spacing": 3,
         "tau_pilot": 1.0360145068957263,
-        "seconds": 0.17942800000128045,
+        "seconds": 0.13983849999931408,
         "energy_exact_finite": -1.0391100122741914,
         "specific_heat_exact_finite": 0.7990944888040716
       },
@@ -1031,7 +1031,7 @@
         "T": 2.75,
         "spacing": 2,
         "tau_pilot": 0.6899016379869128,
-        "seconds": 0.23349269999926037,
+        "seconds": 0.158589500000744,
         "energy_exact_finite": -0.9377623607587092,
         "specific_heat_exact_finite": 0.5781506124168674
       },
@@ -1053,7 +1053,7 @@
         "T": 3.0,
         "spacing": 2,
         "tau_pilot": 0.8815274015574764,
-        "seconds": 0.1926155999990442,
+        "seconds": 0.15659469999991416,
         "energy_exact_finite": -0.8176893681544061,
         "specific_heat_exact_finite": 0.40433259950055517
       },
@@ -1075,7 +1075,7 @@
         "T": 3.25,
         "spacing": 2,
         "tau_pilot": 0.6534551800205455,
-        "seconds": 0.21604630000001634,
+        "seconds": 0.165990999999849,
         "energy_exact_finite": -0.7293586841594645,
         "specific_heat_exact_finite": 0.309818098329495
       },
@@ -1097,7 +1097,7 @@
         "T": 3.5,
         "spacing": 2,
         "tau_pilot": 0.6221355043775298,
-        "seconds": 0.24117459999979474,
+        "seconds": 0.17372230000000854,
         "energy_exact_finite": -0.660132913321565,
         "specific_heat_exact_finite": 0.2478236246602415
       }
@@ -1171,14 +1171,14 @@
         "metropolis": {
           "tau_abs_m": 1.222180037090391,
           "tau_energy": 1.2242903176741802,
-          "seconds_per_sweep": 1.060490499999105e-05,
+          "seconds_per_sweep": 6.4892150000105174e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5,
           "tau_energy": 0.5,
-          "seconds_per_sweep": 1.0320900000078836e-05,
+          "seconds_per_sweep": 5.840610000086599e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1188,14 +1188,14 @@
         "metropolis": {
           "tau_abs_m": 1.3010660927578974,
           "tau_energy": 1.2792433983324094,
-          "seconds_per_sweep": 8.709312500013767e-06,
+          "seconds_per_sweep": 6.492709999974977e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5764643123449489,
           "tau_energy": 0.5698780060652857,
-          "seconds_per_sweep": 8.242460000110441e-06,
+          "seconds_per_sweep": 6.5961299998889445e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1205,14 +1205,14 @@
         "metropolis": {
           "tau_abs_m": 1.565079351840769,
           "tau_energy": 1.4874825439339023,
-          "seconds_per_sweep": 8.646977499984132e-06,
+          "seconds_per_sweep": 6.634462500005611e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5866933480115417,
           "tau_energy": 0.5857973053272054,
-          "seconds_per_sweep": 8.021800000096846e-06,
+          "seconds_per_sweep": 7.29566000009072e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1222,14 +1222,14 @@
         "metropolis": {
           "tau_abs_m": 2.740793504028079,
           "tau_energy": 2.162229275831944,
-          "seconds_per_sweep": 1.0664917500025695e-05,
+          "seconds_per_sweep": 6.734834999997474e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.6862978208954936,
           "tau_energy": 0.684969496552895,
-          "seconds_per_sweep": 8.357860000069195e-06,
+          "seconds_per_sweep": 7.815300000038406e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1239,14 +1239,14 @@
         "metropolis": {
           "tau_abs_m": 3.6263866224922605,
           "tau_energy": 2.6712612258800434,
-          "seconds_per_sweep": 1.0281062500007465e-05,
+          "seconds_per_sweep": 6.909397499975966e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.7989614137742977,
           "tau_energy": 0.8290252687980324,
-          "seconds_per_sweep": 9.668990000136546e-06,
+          "seconds_per_sweep": 7.82880999995541e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1256,14 +1256,14 @@
         "metropolis": {
           "tau_abs_m": 10.49336733375222,
           "tau_energy": 4.285789183176712,
-          "seconds_per_sweep": 9.393610000006448e-06,
+          "seconds_per_sweep": 7.004725000024337e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.962077598841722,
           "tau_energy": 0.9979576016632307,
-          "seconds_per_sweep": 1.1366369999996095e-05,
+          "seconds_per_sweep": 7.676050000009127e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1273,14 +1273,14 @@
         "metropolis": {
           "tau_abs_m": 8.570707237453624,
           "tau_energy": 4.3159793427855995,
-          "seconds_per_sweep": 1.1404624999977387e-05,
+          "seconds_per_sweep": 7.112520000009681e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.1215783713259473,
           "tau_energy": 1.18615361934812,
-          "seconds_per_sweep": 9.974899999906484e-06,
+          "seconds_per_sweep": 7.5421999999889525e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1290,14 +1290,14 @@
         "metropolis": {
           "tau_abs_m": 19.868756585071303,
           "tau_energy": 5.8913833256172286,
-          "seconds_per_sweep": 9.993235000001732e-06,
+          "seconds_per_sweep": 7.110079999984009e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.562154647487445,
           "tau_energy": 1.4310652742820802,
-          "seconds_per_sweep": 1.0102550000010524e-05,
+          "seconds_per_sweep": 7.35328999999183e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1307,14 +1307,14 @@
         "metropolis": {
           "tau_abs_m": 19.36504557312524,
           "tau_energy": 8.365042946883047,
-          "seconds_per_sweep": 9.485522499971922e-06,
+          "seconds_per_sweep": 7.208875000014814e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.6815151530995243,
           "tau_energy": 1.7589458388802812,
-          "seconds_per_sweep": 9.72236999987217e-06,
+          "seconds_per_sweep": 6.943440000031842e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1324,14 +1324,14 @@
         "metropolis": {
           "tau_abs_m": 35.16613703573048,
           "tau_energy": 13.275169273709428,
-          "seconds_per_sweep": 1.0986434999995254e-05,
+          "seconds_per_sweep": 7.356495000021823e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.028488298093826,
           "tau_energy": 1.0420737621375462,
-          "seconds_per_sweep": 1.765651000005164e-05,
+          "seconds_per_sweep": 1.2838709999959975e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1341,14 +1341,14 @@
         "metropolis": {
           "tau_abs_m": 32.58626131127087,
           "tau_energy": 16.29292650142249,
-          "seconds_per_sweep": 1.159095250000064e-05,
+          "seconds_per_sweep": 7.20442249998996e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.0910738558029758,
           "tau_energy": 1.1918489056519155,
-          "seconds_per_sweep": 1.5956000000005588e-05,
+          "seconds_per_sweep": 1.2202539999998407e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1358,14 +1358,14 @@
         "metropolis": {
           "tau_abs_m": 43.15248653866431,
           "tau_energy": 20.50109167233283,
-          "seconds_per_sweep": 1.1428232499974912e-05,
+          "seconds_per_sweep": 7.393019999972239e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.284675685204192,
           "tau_energy": 1.3582168439368445,
-          "seconds_per_sweep": 1.5045399999871734e-05,
+          "seconds_per_sweep": 1.16223799999716e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1375,14 +1375,14 @@
         "metropolis": {
           "tau_abs_m": 43.39893831221647,
           "tau_energy": 19.507092574660632,
-          "seconds_per_sweep": 1.3827809999975216e-05,
+          "seconds_per_sweep": 7.452412500015271e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.099161453568985,
           "tau_energy": 1.3143578310864643,
-          "seconds_per_sweep": 1.9340809999994234e-05,
+          "seconds_per_sweep": 1.086723999997048e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1392,14 +1392,14 @@
         "metropolis": {
           "tau_abs_m": 36.40395705397866,
           "tau_energy": 18.551722740987227,
-          "seconds_per_sweep": 1.436577499998748e-05,
+          "seconds_per_sweep": 7.458154999994804e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.2406775879252105,
           "tau_energy": 1.4310977480249862,
-          "seconds_per_sweep": 1.5872510000008333e-05,
+          "seconds_per_sweep": 1.0259649999898101e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1409,14 +1409,14 @@
         "metropolis": {
           "tau_abs_m": 29.492531193383883,
           "tau_energy": 17.863829401215057,
-          "seconds_per_sweep": 1.514929499999198e-05,
+          "seconds_per_sweep": 7.551914999976362e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 1.1865206326332562,
           "tau_energy": 1.4883247285696704,
-          "seconds_per_sweep": 2.2376939999958267e-05,
+          "seconds_per_sweep": 9.713530000044557e-06,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1426,14 +1426,14 @@
         "metropolis": {
           "tau_abs_m": 40.11470614514017,
           "tau_energy": 21.881038798096313,
-          "seconds_per_sweep": 1.8370895000043673e-05,
+          "seconds_per_sweep": 7.677612499992392e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.904534433084635,
           "tau_energy": 1.2216130078381413,
-          "seconds_per_sweep": 1.979190000001836e-05,
+          "seconds_per_sweep": 1.250858999992488e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1443,14 +1443,14 @@
         "metropolis": {
           "tau_abs_m": 32.672220673185,
           "tau_energy": 18.477648953641594,
-          "seconds_per_sweep": 1.639352499996676e-05,
+          "seconds_per_sweep": 7.907087500007037e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.950656433527941,
           "tau_energy": 1.3779519215719223,
-          "seconds_per_sweep": 2.2692579999966256e-05,
+          "seconds_per_sweep": 1.0407889999987674e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1460,14 +1460,14 @@
         "metropolis": {
           "tau_abs_m": 33.65224922811423,
           "tau_energy": 17.34742699435766,
-          "seconds_per_sweep": 1.5558555000006892e-05,
+          "seconds_per_sweep": 7.913997500008918e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.8515292353265802,
           "tau_energy": 1.2254200799860797,
-          "seconds_per_sweep": 2.4693819999993138e-05,
+          "seconds_per_sweep": 1.0957179999968503e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1477,14 +1477,14 @@
         "metropolis": {
           "tau_abs_m": 24.723771040832048,
           "tau_energy": 12.08475548374376,
-          "seconds_per_sweep": 1.6129675000001952e-05,
+          "seconds_per_sweep": 7.783377499981725e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.74945184943842,
           "tau_energy": 1.118236423665202,
-          "seconds_per_sweep": 2.522853999998915e-05,
+          "seconds_per_sweep": 1.0778709999976854e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1494,14 +1494,14 @@
         "metropolis": {
           "tau_abs_m": 17.1108345354573,
           "tau_energy": 7.327806557494297,
-          "seconds_per_sweep": 2.1602679999978137e-05,
+          "seconds_per_sweep": 7.950497499996345e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5608810038996948,
           "tau_energy": 0.8886994582014793,
-          "seconds_per_sweep": 2.6063729999987116e-05,
+          "seconds_per_sweep": 1.1589359999925365e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1511,14 +1511,14 @@
         "metropolis": {
           "tau_abs_m": 10.597221955819148,
           "tau_energy": 3.849018255515578,
-          "seconds_per_sweep": 1.7679287500004646e-05,
+          "seconds_per_sweep": 7.965844999989713e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5197049005350557,
           "tau_energy": 0.8464651577001511,
-          "seconds_per_sweep": 2.398522999992565e-05,
+          "seconds_per_sweep": 1.162081999991642e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1528,14 +1528,14 @@
         "metropolis": {
           "tau_abs_m": 5.8375603983725926,
           "tau_energy": 2.174930127204828,
-          "seconds_per_sweep": 1.6719465000005586e-05,
+          "seconds_per_sweep": 8.066504999987955e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5246626468683014,
           "tau_energy": 0.7570072758890563,
-          "seconds_per_sweep": 2.1895539999968606e-05,
+          "seconds_per_sweep": 1.2628709999989951e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1545,14 +1545,14 @@
         "metropolis": {
           "tau_abs_m": 3.3427550044604812,
           "tau_energy": 1.5766571945922654,
-          "seconds_per_sweep": 1.535583250001764e-05,
+          "seconds_per_sweep": 8.134272500001315e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5069556639708849,
           "tau_energy": 0.6719370947200287,
-          "seconds_per_sweep": 2.8969429999960995e-05,
+          "seconds_per_sweep": 1.3081830000010086e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1562,14 +1562,14 @@
         "metropolis": {
           "tau_abs_m": 2.592513050084755,
           "tau_energy": 1.330904318526572,
-          "seconds_per_sweep": 1.9751617499969145e-05,
+          "seconds_per_sweep": 8.18852750003316e-06,
           "n_sweeps": 40000,
           "reliable": true
         },
         "wolff": {
           "tau_abs_m": 0.5,
           "tau_energy": 0.6559639385180553,
-          "seconds_per_sweep": 3.225808999995934e-05,
+          "seconds_per_sweep": 1.2573479999991832e-05,
           "n_sweeps": 10000,
           "reliable": true
         }
@@ -1611,5 +1611,5 @@
       }
     }
   },
-  "total_seconds": 25.163253200000327
+  "total_seconds": 15.143611800000144
 }

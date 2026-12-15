@@ -1,0 +1,1227 @@
+{
+  "couplings": {
+    "J1": 1.0,
+    "J2": 0.3,
+    "K": 1.0,
+    "J4": 0.5
+  },
+  "T": 1.5,
+  "L": 8,
+  "scan": {
+    "6": [
+      {
+        "T": 0.5,
+        "energy": -4.585246,
+        "energy_err": 0.001493,
+        "abs_m": 0.949395,
+        "abs_m_err": 0.000249,
+        "tau_energy": 5.946349,
+        "acceptance": 0.41113,
+        "delta": 0.288589
+      },
+      {
+        "T": 0.75,
+        "energy": -4.294576,
+        "energy_err": 0.002469,
+        "abs_m": 0.917634,
+        "abs_m_err": 0.00043,
+        "tau_energy": 6.510293,
+        "acceptance": 0.438669,
+        "delta": 0.346215
+      },
+      {
+        "T": 1.0,
+        "energy": -3.968511,
+        "energy_err": 0.003986,
+        "abs_m": 0.878193,
+        "abs_m_err": 0.000739,
+        "tau_energy": 7.930719,
+        "acceptance": 0.389636,
+        "delta": 0.503121
+      },
+      {
+        "T": 1.25,
+        "energy": -3.56968,
+        "energy_err": 0.006634,
+        "abs_m": 0.823247,
+        "abs_m_err": 0.001447,
+        "tau_energy": 11.1717,
+        "acceptance": 0.460231,
+        "delta": 0.503121
+      },
+      {
+        "T": 1.5,
+        "energy": -2.997331,
+        "energy_err": 0.011588,
+        "abs_m": 0.719582,
+        "abs_m_err": 0.003044,
+        "tau_energy": 16.08473,
+        "acceptance": 0.422162,
+        "delta": 0.800816
+      },
+      {
+        "T": 1.75,
+        "energy": -2.28096,
+        "energy_err": 0.014034,
+        "abs_m": 0.541586,
+        "abs_m_err": 0.004759,
+        "tau_energy": 16.932328,
+        "acceptance": 0.520011,
+        "delta": 0.879962
+      },
+      {
+        "T": 2.0,
+        "energy": -1.797991,
+        "energy_err": 0.007786,
+        "abs_m": 0.404996,
+        "abs_m_err": 0.003179,
+        "tau_energy": 7.772676,
+        "acceptance": 0.487319,
+        "delta": 4.0
+      },
+      {
+        "T": 2.5,
+        "energy": -1.362842,
+        "energy_err": 0.003978,
+        "abs_m": 0.284705,
+        "abs_m_err": 0.00201,
+        "tau_energy": 3.447942,
+        "acceptance": 0.627324,
+        "delta": 4.0
+      },
+      {
+        "T": 3.0,
+        "energy": -1.172413,
+        "energy_err": 0.002673,
+        "abs_m": 0.242211,
+        "abs_m_err": 0.00161,
+        "tau_energy": 2.131614,
+        "acceptance": 0.705013,
+        "delta": 4.0
+      }
+    ],
+    "8": [
+      {
+        "T": 0.5,
+        "energy": -4.575143,
+        "energy_err": 0.001205,
+        "abs_m": 0.941588,
+        "abs_m_err": 0.000269,
+        "tau_energy": 6.538782,
+        "acceptance": 0.387871,
+        "delta": 0.307986
+      },
+      {
+        "T": 0.75,
+        "energy": -4.281441,
+        "energy_err": 0.001922,
+        "abs_m": 0.905311,
+        "abs_m_err": 0.000449,
+        "tau_energy": 6.879487,
+        "acceptance": 0.433005,
+        "delta": 0.353045
+      },
+      {
+        "T": 1.0,
+        "energy": -3.945049,
+        "energy_err": 0.003143,
+        "abs_m": 0.859118,
+        "abs_m_err": 0.000753,
+        "tau_energy": 8.576458,
+        "acceptance": 0.414238,
+        "delta": 0.466902
+      },
+      {
+        "T": 1.25,
+        "energy": -3.524882,
+        "energy_err": 0.00533,
+        "abs_m": 0.791576,
+        "abs_m_err": 0.001479,
+        "tau_energy": 11.85769,
+        "acceptance": 0.37835,
+        "delta": 0.680694
+      },
+      {
+        "T": 1.5,
+        "energy": -2.896604,
+        "energy_err": 0.011685,
+        "abs_m": 0.654798,
+        "abs_m_err": 0.00399,
+        "tau_energy": 25.183445,
+        "acceptance": 0.418724,
+        "delta": 0.857398
+      },
+      {
+        "T": 1.75,
+        "energy": -2.170422,
+        "energy_err": 0.01003,
+        "abs_m": 0.436419,
+        "abs_m_err": 0.004605,
+        "tau_energy": 16.735092,
+        "acceptance": 0.408698,
+        "delta": 2.761413
+      },
+      {
+        "T": 2.0,
+        "energy": -1.72727,
+        "energy_err": 0.005413,
+        "abs_m": 0.304184,
+        "abs_m_err": 0.002696,
+        "tau_energy": 7.749309,
+        "acceptance": 0.501831,
+        "delta": 4.0
+      },
+      {
+        "T": 2.5,
+        "energy": -1.350526,
+        "energy_err": 0.002705,
+        "abs_m": 0.212491,
+        "abs_m_err": 0.001477,
+        "tau_energy": 3.089609,
+        "acceptance": 0.629584,
+        "delta": 4.0
+      },
+      {
+        "T": 3.0,
+        "energy": -1.175861,
+        "energy_err": 0.001951,
+        "abs_m": 0.181569,
+        "abs_m_err": 0.001183,
+        "tau_energy": 2.027751,
+        "acceptance": 0.704464,
+        "delta": 4.0
+      }
+    ],
+    "10": [
+      {
+        "T": 0.5,
+        "energy": -4.57369,
+        "energy_err": 0.000934,
+        "abs_m": 0.936102,
+        "abs_m_err": 0.000315,
+        "tau_energy": 6.327772,
+        "acceptance": 0.399635,
+        "delta": 0.298162
+      },
+      {
+        "T": 0.75,
+        "energy": -4.274299,
+        "energy_err": 0.001603,
+        "abs_m": 0.895241,
+        "abs_m_err": 0.000564,
+        "tau_energy": 7.125361,
+        "acceptance": 0.378848,
+        "delta": 0.414012
+      },
+      {
+        "T": 1.0,
+        "energy": -3.933283,
+        "energy_err": 0.002524,
+        "abs_m": 0.845049,
+        "abs_m_err": 0.000867,
+        "tau_energy": 8.376099,
+        "acceptance": 0.431904,
+        "delta": 0.443264
+      },
+      {
+        "T": 1.25,
+        "energy": -3.512242,
+        "energy_err": 0.004768,
+        "abs_m": 0.772253,
+        "abs_m_err": 0.001612,
+        "tau_energy": 14.369929,
+        "acceptance": 0.412603,
+        "delta": 0.599711
+      },
+      {
+        "T": 1.5,
+        "energy": -2.844736,
+        "energy_err": 0.009345,
+        "abs_m": 0.604765,
+        "abs_m_err": 0.004279,
+        "tau_energy": 24.079528,
+        "acceptance": 0.382749,
+        "delta": 1.073041
+      },
+      {
+        "T": 1.75,
+        "energy": -2.122794,
+        "energy_err": 0.007687,
+        "abs_m": 0.365547,
+        "abs_m_err": 0.004375,
+        "tau_energy": 17.063127,
+        "acceptance": 0.399686,
+        "delta": 3.91
+      },
+      {
+        "T": 2.0,
+        "energy": -1.720284,
+        "energy_err": 0.003885,
+        "abs_m": 0.24452,
+        "abs_m_err": 0.00225,
+        "tau_energy": 6.721821,
+        "acceptance": 0.503063,
+        "delta": 4.0
+      },
+      {
+        "T": 2.5,
+        "energy": -1.352766,
+        "energy_err": 0.002134,
+        "abs_m": 0.171816,
+        "abs_m_err": 0.001233,
+        "tau_energy": 3.033599,
+        "acceptance": 0.628843,
+        "delta": 4.0
+      },
+      {
+        "T": 3.0,
+        "energy": -1.172546,
+        "energy_err": 0.001555,
+        "abs_m": 0.144165,
+        "abs_m_err": 0.000986,
+        "tau_energy": 2.035003,
+        "acceptance": 0.704977,
+        "delta": 4.0
+      }
+    ],
+    "12": [
+      {
+        "T": 0.5,
+        "energy": -4.570748,
+        "energy_err": 0.0008,
+        "abs_m": 0.931679,
+        "abs_m_err": 0.00035,
+        "tau_energy": 6.446849,
+        "acceptance": 0.335595,
+        "delta": 0.358853
+      },
+      {
+        "T": 0.75,
+        "energy": -4.26948,
+        "energy_err": 0.001367,
+        "abs_m": 0.88871,
+        "abs_m_err": 0.000633,
+        "tau_energy": 7.513977,
+        "acceptance": 0.41093,
+        "delta": 0.376775
+      },
+      {
+        "T": 1.0,
+        "energy": -3.926527,
+        "energy_err": 0.002099,
+        "abs_m": 0.833496,
+        "abs_m_err": 0.000986,
+        "tau_energy": 8.508706,
+        "acceptance": 0.368007,
+        "delta": 0.545771
+      },
+      {
+        "T": 1.25,
+        "energy": -3.490034,
+        "energy_err": 0.003984,
+        "abs_m": 0.747063,
+        "abs_m_err": 0.001747,
+        "tau_energy": 13.950879,
+        "acceptance": 0.403273,
+        "delta": 0.625619
+      },
+      {
+        "T": 1.5,
+        "energy": -2.833422,
+        "energy_err": 0.008504,
+        "abs_m": 0.574966,
+        "abs_m_err": 0.004874,
+        "tau_energy": 28.393889,
+        "acceptance": 0.448815,
+        "delta": 0.77278
+      },
+      {
+        "T": 1.75,
+        "energy": -2.104043,
+        "energy_err": 0.005994,
+        "abs_m": 0.310423,
+        "abs_m_err": 0.004166,
+        "tau_energy": 15.482491,
+        "acceptance": 0.40924,
+        "delta": 3.4
+      },
+      {
+        "T": 2.0,
+        "energy": -1.72121,
+        "energy_err": 0.00327,
+        "abs_m": 0.203508,
+        "abs_m_err": 0.001986,
+        "tau_energy": 6.655825,
+        "acceptance": 0.502696,
+        "delta": 4.0
+      },
+      {
+        "T": 2.5,
+        "energy": -1.348702,
+        "energy_err": 0.001752,
+        "abs_m": 0.140681,
+        "abs_m_err": 0.00101,
+        "tau_energy": 3.017822,
+        "acceptance": 0.62996,
+        "delta": 4.0
+      },
+      {
+        "T": 3.0,
+        "energy": -1.174104,
+        "energy_err": 0.001359,
+        "abs_m": 0.120975,
+        "abs_m_err": 0.000808,
+        "tau_energy": 2.198194,
+        "acceptance": 0.704972,
+        "delta": 4.0
+      }
+    ]
+  },
+  "reference": {
+    "L": 8,
+    "T": 1.5,
+    "n_sweeps": 400000,
+    "energy": -2.915119,
+    "energy_err": 0.003296,
+    "tau_energy": 20.505589,
+    "acceptance": 0.369766,
+    "delta": 1.104832,
+    "seconds_per_sweep": 2.4e-05,
+    "G": [
+      1.0,
+      0.625384,
+      0.48528,
+      0.426584,
+      0.410099
+    ],
+    "G_err": [
+      0.0,
+      0.000691,
+      0.001061,
+      0.001263,
+      0.001329
+    ]
+  },
+  "dataset": {
+    "path": "data\\heisenberg\\full\\L8_T1.5.npz",
+    "spacing_sweeps": 42,
+    "n_train_pool": 12000,
+    "n_val": 1000,
+    "n_test": 2000,
+    "energy_per_spin_mean": -2.911831,
+    "energy_per_spin_std": 0.322382
+  },
+  "b2": {
+    "models": {
+      "linear": {
+        "seconds": 0.0,
+        "best_step": null,
+        "test_rmse": 0.048516,
+        "n_params": 6,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log",
+        "rotation": {
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 1e-06,
+          "test_rmse_rotated": 0.048516,
+          "n_exact_zero": 1209,
+          "n": 2000,
+          "hist_log10": [
+            1209,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            674,
+            116,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hist_edges": [
+            -9.0,
+            -8.75,
+            -8.5,
+            -8.25,
+            -8.0,
+            -7.75,
+            -7.5,
+            -7.25,
+            -7.0,
+            -6.75,
+            -6.5,
+            -6.25,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0,
+            -4.75,
+            -4.5,
+            -4.25,
+            -4.0,
+            -3.75,
+            -3.5,
+            -3.25,
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "plain": {
+        "seconds": 79.0,
+        "best_step": null,
+        "test_rmse": 0.163647,
+        "n_params": 20419,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log",
+        "rotation": {
+          "median": 0.031941,
+          "p95": 0.096197,
+          "max": 0.221549,
+          "test_rmse_rotated": 0.165095,
+          "n_exact_zero": 0,
+          "n": 2000,
+          "hist_log10": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            6,
+            14,
+            15,
+            31,
+            42,
+            95,
+            150,
+            244,
+            394,
+            536,
+            391,
+            80,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hist_edges": [
+            -9.0,
+            -8.75,
+            -8.5,
+            -8.25,
+            -8.0,
+            -7.75,
+            -7.5,
+            -7.25,
+            -7.0,
+            -6.75,
+            -6.5,
+            -6.25,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0,
+            -4.75,
+            -4.5,
+            -4.25,
+            -4.0,
+            -3.75,
+            -3.5,
+            -3.25,
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "plain_rotaug": {
+        "seconds": 115.0,
+        "best_step": null,
+        "test_rmse": 0.162038,
+        "n_params": 20419,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log",
+        "rotation": {
+          "median": 0.020304,
+          "p95": 0.06253,
+          "max": 0.109013,
+          "test_rmse_rotated": 0.162989,
+          "n_exact_zero": 0,
+          "n": 2000,
+          "hist_log10": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3,
+            4,
+            7,
+            10,
+            32,
+            33,
+            84,
+            120,
+            215,
+            386,
+            503,
+            452,
+            146,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hist_edges": [
+            -9.0,
+            -8.75,
+            -8.5,
+            -8.25,
+            -8.0,
+            -7.75,
+            -7.5,
+            -7.25,
+            -7.0,
+            -6.75,
+            -6.5,
+            -6.25,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0,
+            -4.75,
+            -4.5,
+            -4.25,
+            -4.0,
+            -3.75,
+            -3.5,
+            -3.25,
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "equivariant": {
+        "seconds": 382.0,
+        "best_step": null,
+        "test_rmse": 0.021262,
+        "n_params": 1122,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log",
+        "rotation": {
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 1e-06,
+          "test_rmse_rotated": 0.021262,
+          "n_exact_zero": 1309,
+          "n": 2000,
+          "hist_log10": [
+            1309,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            589,
+            99,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hist_edges": [
+            -9.0,
+            -8.75,
+            -8.5,
+            -8.25,
+            -8.0,
+            -7.75,
+            -7.5,
+            -7.25,
+            -7.0,
+            -6.75,
+            -6.5,
+            -6.25,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0,
+            -4.75,
+            -4.5,
+            -4.25,
+            -4.0,
+            -3.75,
+            -3.5,
+            -3.25,
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      }
+    },
+    "layers": {
+      "0": {
+        "test_rmse": 0.048516,
+        "n_params": 6
+      },
+      "1": {
+        "seconds": 125.0,
+        "best_step": null,
+        "test_rmse": 0.022722,
+        "n_params": 378,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log"
+      },
+      "2": {
+        "seconds": 261.0,
+        "best_step": null,
+        "test_rmse": 0.022114,
+        "n_params": 750,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log"
+      },
+      "3": {
+        "seconds": 376.0,
+        "best_step": null,
+        "test_rmse": 0.02246,
+        "n_params": 1122,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log"
+      },
+      "4": {
+        "seconds": 432.0,
+        "best_step": null,
+        "test_rmse": 0.022551,
+        "n_params": 1494,
+        "note": "restored from checkpoint after the run was interrupted; seconds from logs/b2_full.log"
+      },
+      "5": {
+        "seconds": 403.578872,
+        "best_step": 2900,
+        "test_rmse": 0.023058,
+        "n_params": 1866
+      },
+      "6": {
+        "seconds": 496.133441,
+        "best_step": 2800,
+        "test_rmse": 0.022561,
+        "n_params": 2238
+      }
+    },
+    "data_efficiency": {
+      "linear": [
+        {
+          "n_train": 100,
+          "test_rmse_mean": 0.052415,
+          "test_rmse_all": [
+            0.052415,
+            0.052415
+          ]
+        },
+        {
+          "n_train": 300,
+          "test_rmse_mean": 0.049729,
+          "test_rmse_all": [
+            0.049729,
+            0.049729
+          ]
+        },
+        {
+          "n_train": 1000,
+          "test_rmse_mean": 0.048685,
+          "test_rmse_all": [
+            0.048685,
+            0.048685
+          ]
+        },
+        {
+          "n_train": 3000,
+          "test_rmse_mean": 0.048538,
+          "test_rmse_all": [
+            0.048538,
+            0.048538
+          ]
+        },
+        {
+          "n_train": 12000,
+          "test_rmse_mean": 0.048516,
+          "test_rmse_all": [
+            0.048516,
+            0.048516
+          ]
+        }
+      ],
+      "plain": [
+        {
+          "n_train": 100,
+          "test_rmse_mean": 0.240578,
+          "test_rmse_all": [
+            0.255153,
+            0.226004
+          ]
+        },
+        {
+          "n_train": 300,
+          "test_rmse_mean": 0.197352,
+          "test_rmse_all": [
+            0.189021,
+            0.205682
+          ]
+        },
+        {
+          "n_train": 1000,
+          "test_rmse_mean": 0.17554,
+          "test_rmse_all": [
+            0.176017,
+            0.175064
+          ]
+        },
+        {
+          "n_train": 3000,
+          "test_rmse_mean": 0.169178,
+          "test_rmse_all": [
+            0.171083,
+            0.167273
+          ]
+        },
+        {
+          "n_train": 12000,
+          "test_rmse_mean": 0.16595,
+          "test_rmse_all": [
+            0.164677,
+            0.167223
+          ]
+        }
+      ],
+      "equivariant": [
+        {
+          "n_train": 100,
+          "test_rmse_mean": 0.034534,
+          "test_rmse_all": [
+            0.034757,
+            0.034311
+          ]
+        },
+        {
+          "n_train": 300,
+          "test_rmse_mean": 0.028319,
+          "test_rmse_all": [
+            0.028066,
+            0.028572
+          ]
+        },
+        {
+          "n_train": 1000,
+          "test_rmse_mean": 0.024782,
+          "test_rmse_all": [
+            0.024818,
+            0.024745
+          ]
+        },
+        {
+          "n_train": 3000,
+          "test_rmse_mean": 0.022648,
+          "test_rmse_all": [
+            0.022529,
+            0.022768
+          ]
+        },
+        {
+          "n_train": 12000,
+          "test_rmse_mean": 0.022656,
+          "test_rmse_all": [
+            0.022643,
+            0.022668
+          ]
+        }
+      ]
+    },
+    "energy_std_per_spin": 0.329532,
+    "settings": {
+      "steps": 3000,
+      "sizes": [
+        100,
+        300,
+        1000,
+        3000,
+        12000
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "main_layers": 3,
+      "batch_size": 64
+    }
+  },
+  "b3": {
+    "metropolis": {
+      "L": 8,
+      "T": 1.5,
+      "n_sweeps": 400000,
+      "energy": -2.915119,
+      "energy_err": 0.003296,
+      "tau_energy": 20.505589,
+      "acceptance": 0.369766,
+      "delta": 1.104832,
+      "seconds_per_sweep": 2.4e-05,
+      "G": [
+        1.0,
+        0.625384,
+        0.48528,
+        0.426584,
+        0.410099
+      ],
+      "G_err": [
+        0.0,
+        0.000691,
+        0.001061,
+        0.001263,
+        0.001329
+      ]
+    },
+    "models": {
+      "linear": {
+        "acceptance": 0.423281,
+        "local_acceptance": 0.396333,
+        "frozen": false,
+        "tau_steps": 35.595444,
+        "energy": -2.915235,
+        "energy_err": 0.025036,
+        "seconds_per_step_per_chain": 0.002692,
+        "exact_evals_per_indep_sample": 71.190889,
+        "speedup_vs_metropolis_exact_evals": 36.868697,
+        "G": [
+          1.0,
+          0.626407,
+          0.48653,
+          0.42743,
+          0.407698
+        ],
+        "G_err": [
+          0.0,
+          0.005635,
+          0.008668,
+          0.010846,
+          0.011863
+        ],
+        "test_rmse": 0.048516,
+        "n_layers": 0,
+        "seconds": 36.34677,
+        "n_measured_steps": 380,
+        "tau_reliable": true
+      },
+      "plain": {
+        "acceptance": 0.001016,
+        "local_acceptance": 0.466903,
+        "frozen": false,
+        "tau_steps": 188.84299,
+        "energy": -3.005818,
+        "energy_err": 0.059526,
+        "seconds_per_step_per_chain": 0.010118,
+        "exact_evals_per_indep_sample": 377.68598,
+        "speedup_vs_metropolis_exact_evals": 6.949465,
+        "G": [
+          1.0,
+          0.640916,
+          0.51676,
+          0.469209,
+          0.463682
+        ],
+        "G_err": [
+          0.0,
+          0.013032,
+          0.017149,
+          0.019578,
+          0.021885
+        ],
+        "test_rmse": 0.163647,
+        "n_layers": 0,
+        "seconds": 133.628991,
+        "n_measured_steps": 380,
+        "tau_reliable": false
+      },
+      "equivariant": {
+        "acceptance": 0.645312,
+        "local_acceptance": 0.39193,
+        "frozen": false,
+        "tau_steps": 31.10311,
+        "energy": -2.922221,
+        "energy_err": 0.021676,
+        "seconds_per_step_per_chain": 0.031172,
+        "exact_evals_per_indep_sample": 62.206221,
+        "speedup_vs_metropolis_exact_evals": 42.193776,
+        "G": [
+          1.0,
+          0.627354,
+          0.486491,
+          0.425294,
+          0.40698
+        ],
+        "G_err": [
+          0.0,
+          0.005194,
+          0.007773,
+          0.009262,
+          0.009869
+        ],
+        "test_rmse": 0.021262,
+        "n_layers": 3,
+        "seconds": 417.527146,
+        "n_measured_steps": 380,
+        "tau_reliable": true
+      }
+    },
+    "layers": {
+      "0": {
+        "acceptance": 0.423281,
+        "test_rmse": 0.048516
+      },
+      "1": {
+        "acceptance": 0.666146,
+        "acceptance_err": 0.00761,
+        "test_rmse": 0.022722,
+        "seconds": 30.310034
+      },
+      "2": {
+        "acceptance": 0.671354,
+        "acceptance_err": 0.00758,
+        "test_rmse": 0.022114,
+        "seconds": 56.838589
+      },
+      "3": {
+        "acceptance": 0.653906,
+        "acceptance_err": 0.007677,
+        "test_rmse": 0.02246,
+        "seconds": 178.401923
+      },
+      "4": {
+        "acceptance": 0.648698,
+        "acceptance_err": 0.007704,
+        "test_rmse": 0.022551,
+        "seconds": 241.531466
+      },
+      "5": {
+        "acceptance": 0.659635,
+        "acceptance_err": 0.007646,
+        "test_rmse": 0.023058,
+        "seconds": 290.643346
+      },
+      "6": {
+        "acceptance": 0.667448,
+        "acceptance_err": 0.007603,
+        "test_rmse": 0.022561,
+        "seconds": 368.256195
+      }
+    },
+    "proposal_length": {
+      "linear": {
+        "n_local": 256,
+        "acceptance": 0.207083,
+        "local_acceptance": 0.400938,
+        "frozen": false,
+        "tau_steps": 31.81837,
+        "energy": -2.921163,
+        "energy_err": 0.041522,
+        "seconds_per_step_per_chain": 0.008962,
+        "exact_evals_per_indep_sample": 63.63674,
+        "speedup_vs_metropolis_exact_evals": 41.245283,
+        "n_measured_steps": 130,
+        "tau_reliable": false
+      },
+      "equivariant": {
+        "n_local": 256,
+        "acceptance": 0.523542,
+        "local_acceptance": 0.405154,
+        "frozen": false,
+        "tau_steps": 9.978686,
+        "energy": -2.908963,
+        "energy_err": 0.021998,
+        "seconds_per_step_per_chain": 0.161895,
+        "exact_evals_per_indep_sample": 19.957372,
+        "speedup_vs_metropolis_exact_evals": 131.516081,
+        "n_measured_steps": 130,
+        "tau_reliable": true
+      }
+    },
+    "settings": {
+      "n_chains": 32,
+      "n_local": 64,
+      "main_steps": 400,
+      "layer_steps": 120,
+      "burn": 20,
+      "save_every": 4,
+      "main_layers": 3,
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "long_local": 256,
+      "long_steps": 150
+    }
+  }
+}

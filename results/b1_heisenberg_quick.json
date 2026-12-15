@@ -1,6 +1,6 @@
 {
   "mode": "quick",
-  "git_commit": "620330f",
+  "git_commit": "9396858",
   "config": {
     "seed": 20261226,
     "couplings": {
@@ -424,7 +424,7 @@
     "tau_energy": 22.173083570502857,
     "acceptance": 0.37042890625,
     "delta": 1.1048324005982744,
-    "seconds_per_sweep": 2.672781000001123e-05,
+    "seconds_per_sweep": 1.5566504999969765e-05,
     "G": [
       0.9999999999683309,
       0.6232421609297789,
@@ -449,5 +449,5 @@
     "energy_per_spin_mean": -2.911304539984929,
     "energy_per_spin_std": 0.32696434664739793
   },
-  "total_seconds": 13.729634700000133
+  "total_seconds": 7.719420999999784
 }

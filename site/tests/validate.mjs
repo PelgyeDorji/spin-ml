@@ -73,5 +73,50 @@ for (const name of ["cnn_invariant", "cnn_plain_positive"]) {
   }
 }
 
+// ---- 3. Module B: exact Hamiltonian and effective models vs Python / PyTorch ------------------
+import { existsSync } from "node:fs";
+if (existsSync(join(here, "..", "data", "b_demo.json"))) {
+  const { exactEnergy, EquivariantModel, PlainTransformerModel } = await import("../js/heisenberg_models.js");
+  const demo = load("b_demo.json");
+  const L = demo.L;
+  const flat = (cfg) => Float64Array.from(cfg.flat(2));
+  let maxE = 0;
+  demo.reference.inputs.forEach((cfg, i) => { maxE = Math.max(maxE, Math.abs(exactEnergy(flat(cfg), L, demo.couplings) - demo.reference.energies[i])); });
+  check(maxE < 1e-6, `Heisenberg exact energy in JS matches Python (max |diff| = ${maxE.toExponential(2)})`);
+  {
+    const { localEnergy } = await import("../js/heisenberg_models.js");
+    const S = flat(demo.reference.inputs[1]);
+    const r = mulberry32(5);
+    let worst = 0;
+    for (let t = 0; t < 50; t++) {
+      const k = Math.floor(r() * L * L);
+      const E0 = exactEnergy(S, L, demo.couplings), l0 = localEnergy(S, L, k, demo.couplings);
+      const v = [r() - 0.5, r() - 0.5, r() - 0.5], nv = Math.hypot(...v);
+      for (let a = 0; a < 3; a++) S[3 * k + a] = v[a] / nv;
+      worst = Math.max(worst, Math.abs((exactEnergy(S, L, demo.couplings) - E0) - (localEnergy(S, L, k, demo.couplings) - l0)));
+    }
+    check(worst < 1e-10, `Heisenberg local energy difference matches full recomputation in JS (${worst.toExponential(2)})`);
+  }
+
+  for (const [name, Cls] of [["b_equivariant", EquivariantModel], ["b_plain", PlainTransformerModel]]) {
+    const spec = load(`${name}.json`);
+    const m = new Cls(spec);
+    let maxD = 0;
+    spec.reference.inputs.forEach((cfg, i) => { maxD = Math.max(maxD, Math.abs(m.energy(flat(cfg), L) - spec.reference.energies[i])); });
+    check(maxD < 1e-9, `${name} JS energies match PyTorch (max |diff| = ${maxD.toExponential(2)})`);
+  }
+  // equivariance in JS: rotate every spin by the same random rotation
+  const eq = new EquivariantModel(load("b_equivariant.json"));
+  const S = flat(demo.reference.inputs[0]);
+  const rng = mulberry32(99);
+  const q = [rng() - 0.5, rng() - 0.5, rng() - 0.5, rng() - 0.5];
+  const n = Math.hypot(...q); const [w, x, y, z] = q.map((v) => v / n);
+  const R = [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), 2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)];
+  const RS = new Float64Array(S.length);
+  for (let k = 0; k < S.length / 3; k++) for (let a = 0; a < 3; a++) RS[3 * k + a] = R[3 * a] * S[3 * k] + R[3 * a + 1] * S[3 * k + 1] + R[3 * a + 2] * S[3 * k + 2];
+  const dEq = Math.abs(eq.energy(RS, L) - eq.energy(S, L));
+  check(dEq < 1e-9, `equivariant model is rotation-invariant in JS (|E(RS) - E(S)| = ${dEq.toExponential(2)})`);
+}
+
 console.log(failures === 0 ? "\nAll browser checks passed." : `\n${failures} check(s) FAILED.`);
 process.exit(failures === 0 ? 0 : 1);

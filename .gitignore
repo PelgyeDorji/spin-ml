@@ -16,3 +16,6 @@ Thumbs.db
 .vscode/
 .idea/
 /_site/
+
+# Local run logs
+/logs/

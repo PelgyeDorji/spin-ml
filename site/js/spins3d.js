@@ -1,62 +1,48 @@
-// Module B preview: classical Heisenberg spins (unit 3D vectors) on an L x L periodic lattice,
-//   H = -J sum_<ij> S_i . S_j  -  K sum_<ij> (S_i . S_j)^2
-// simulated with Metropolis (small random rotations of one spin) and drawn with three.js.
-// "Random global rotation" applies the same rotation R to every spin: every S_i . S_j is unchanged,
-// so the energy is unchanged -- the O(3) symmetry the equivariant Transformer will build in.
+// Module B in the browser: classical O(3) spins (unit 3D vectors) on an L x L periodic lattice with
+// the same Hamiltonian as the research code (nn, nnn, biquadratic and 4-spin plaquette terms),
+// simulated with single-spin Metropolis and drawn with three.js. A random global rotation applies
+// the same rotation R to every spin: every S_i . S_j is unchanged, so the exact energy is unchanged.
 // "three" and "three/addons/" are resolved by the import map in index.html (pinned to 0.170.0).
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { exactEnergy, localEnergy } from "./heisenberg_models.js";
 
 export class Heisenberg {
-  constructor(L, { J = 1, K = 0.3 } = {}) {
-    this.L = L; this.N = L * L; this.J = J; this.K = K;
+  constructor(L, couplings) {
+    this.L = L; this.N = L * L; this.c = couplings;
     this.S = new Float64Array(3 * this.N);
-    this.T = 0.6; this.step = 0.6;
+    this.T = 1.5; this.step = 0.6; this.sweeps = 0;
     this.randomize();
   }
   randomize() {
     for (let k = 0; k < this.N; k++) this.setSpin(k, randomUnit());
+    this.sweeps = 0;
   }
+  load(flat) { this.S.set(flat); this.sweeps = 0; }
   setSpin(k, v) { this.S[3 * k] = v[0]; this.S[3 * k + 1] = v[1]; this.S[3 * k + 2] = v[2]; }
   spin(k) { return [this.S[3 * k], this.S[3 * k + 1], this.S[3 * k + 2]]; }
-  neighbours(k) {
-    const L = this.L, i = Math.floor(k / L), j = k % L;
-    return [i * L + ((j + 1) % L), i * L + ((j + L - 1) % L), ((i + 1) % L) * L + j, ((i + L - 1) % L) * L + j];
-  }
-  bond(a, b) { const d = dot(a, b); return -this.J * d - this.K * d * d; }
-  energy() {
-    let e = 0;
-    for (let k = 0; k < this.N; k++) {
-      const s = this.spin(k), [r, , dn] = this.neighbours(k);
-      e += this.bond(s, this.spin(r)) + this.bond(s, this.spin(dn));
-    }
-    return e;
-  }
+  energy() { return exactEnergy(this.S, this.L, this.c); }
   sweep() {
     let acc = 0;
     for (let n = 0; n < this.N; n++) {
       const k = (Math.random() * this.N) | 0;
       const old = this.spin(k);
-      const prop = normalize(old.map((v) => v + this.step * gauss()));
-      let dE = 0;
-      for (const q of this.neighbours(k)) { const t = this.spin(q); dE += this.bond(prop, t) - this.bond(old, t); }
-      if (dE <= 0 || Math.random() < Math.exp(-dE / this.T)) { this.setSpin(k, prop); acc++; }
+      const e0 = localEnergy(this.S, this.L, k, this.c);
+      this.setSpin(k, normalize(old.map((v) => v + this.step * gauss())));
+      const dE = localEnergy(this.S, this.L, k, this.c) - e0;
+      if (dE <= 0 || Math.random() < Math.exp(-dE / this.T)) acc++;
+      else this.setSpin(k, old);
     }
-    const rate = acc / this.N; // keep acceptance ~40% by adapting the step size (display only)
-    this.step = Math.min(2.5, Math.max(0.05, this.step * (rate > 0.4 ? 1.05 : 0.95)));
-    return rate;
-  }
-  rotateAll(R) {
-    for (let k = 0; k < this.N; k++) this.setSpin(k, matVec(R, this.spin(k)));
+    // tune the step size towards ~40% acceptance during the first 200 sweeps only, then freeze it
+    if (this.sweeps++ < 200) this.step = Math.min(2.5, Math.max(0.05, this.step * (acc / this.N > 0.4 ? 1.05 : 0.95)));
+    return acc / this.N;
   }
 }
 
 // ---- small linear-algebra helpers --------------------------------------------------------
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const normalize = (v) => { const n = Math.hypot(v[0], v[1], v[2]); return [v[0] / n, v[1] / n, v[2] / n]; };
 function gauss() { let u = 0; while (u === 0) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
 function randomUnit() { return normalize([gauss(), gauss(), gauss()]); }
-const matVec = (R, v) => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2], R[6] * v[0] + R[7] * v[1] + R[8] * v[2]];
 /** Uniformly random rotation matrix (row-major 3x3) from a random unit quaternion. */
 export function randomRotation() {
   const q = new THREE.Quaternion().random();

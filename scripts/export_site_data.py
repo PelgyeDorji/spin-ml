@@ -34,7 +34,7 @@ from spinml.ising.exact import (  # noqa: E402
 )
 from spinml.models.cnn_classifier import build_classifier  # noqa: E402
 from spinml.models.training import TrainSettings, predict_proba, train_binary_classifier  # noqa: E402
-from spinml.utils.io import PROJECT_ROOT, RESULTS_DIR, load_json, load_yaml, save_json  # noqa: E402
+from spinml.utils.io import PROJECT_ROOT, RESULTS_DIR, load_json, load_spin_configs, load_yaml, save_json  # noqa: E402
 from spinml.utils.seeding import set_seed  # noqa: E402
 
 SITE_DATA = PROJECT_ROOT / "site" / "data"
@@ -163,6 +163,77 @@ def export_validation() -> dict:
     return r({"points": pts}, 8)
 
 
+def _bits(configs: np.ndarray) -> list[str]:
+    """Encode +-1 lattices compactly as strings of '0'/'1' (row-major)."""
+    return ["".join("1" if v > 0 else "0" for v in np.asarray(c).ravel()) for c in configs]
+
+
+def export_a3() -> dict:
+    res = load_json(RESULTS_DIR / "a3_generative_full.json")
+    gen, _ = load_spin_configs(PROJECT_ROOT / "data" / "a3" / "full" / f"generated_L{res['L']}.npz")
+    snaps = load_snapshots(res["L"], "full")
+    n_show = 24
+    rows = []
+    for t, x in enumerate(res["per_T"]):
+        rows.append({k: x[k] for k in ("T", "held_out", "mc", "gen", "energy_exact", "w1_energy", "w1_energy_floor",
+                                       "w1_abs_m", "w1_abs_m_floor", "ks_p_energy", "ks_p_abs_m", "kl_p_q", "kl_p_q_err",
+                                       "kl_q_p", "kl_q_p_err", "nmc_acceptance", "nmc_energy", "nmc_energy_err", "hist")})
+        rows[-1]["samples_gen"] = _bits(gen[t, :n_show])
+        rows[-1]["samples_mc"] = _bits(snaps.configs[t, -n_show:])  # reference MC configs (never trained on)
+    return r({"L": res["L"], "n_params": res["n_params"], "held_out": res["config"]["held_out"], "per_T": rows,
+              "correlation": res["correlation"], "summary": res["summary"], "history": res["history"],
+              "n_generate": res["config"]["full"]["n_generate"]}, 5)
+
+
+def export_b() -> dict:
+    b1 = load_json(RESULTS_DIR / "b1_heisenberg_full.json")
+    b2 = load_json(RESULTS_DIR / "b2_effective_models_full.json")
+    b3 = load_json(RESULTS_DIR / "b3_slmc_full.json")
+    for m in b2["models"].values():
+        m.pop("history", None)
+    return r({"couplings": b1["config"]["couplings"], "T": b1["config"]["T_main"], "L": b1["config"]["L_main"],
+              "scan": b1["scan"], "reference": b1["reference"], "dataset": b1["dataset"],
+              "b2": {k: b2[k] for k in ("models", "layers", "data_efficiency", "energy_std_per_spin", "settings")},
+              "b3": {k: b3[k] for k in ("metropolis", "models", "layers", "proposal_length", "settings")}}, 6)
+
+
+def export_b_models() -> None:
+    """Equivariant + plain Transformer weights for the browser, with PyTorch/Python reference outputs."""
+    from spinml.heisenberg.hamiltonian import Couplings, energies
+    from spinml.models.transformer_equivariant import EquivariantTransformer
+    from spinml.models.transformer_plain import PlainTransformer
+
+    cfg = load_yaml(PROJECT_ROOT / "configs" / "b_heisenberg.yaml")
+    L, T = cfg["L_main"], cfg["T_main"]
+    b2 = load_json(RESULTS_DIR / "b2_effective_models_full.json")
+    n_layers = b2["settings"]["main_layers"]
+    ck = CHECKPOINTS / "b2" / "full"
+    d = np.load(PROJECT_ROOT / "data" / "heisenberg" / "full" / f"L{L}_T{T}.npz")
+    # round first, so the reference outputs are computed from exactly the inputs stored in the JSON
+    X = np.round(d["X_test"][:4].astype(np.float64), 7)
+    starts = d["X_test"][100:116].astype(np.float32)  # equilibrated states for the 3D demo
+    c = Couplings(**cfg["couplings"])
+    for name, model, extra in (
+        ("b_equivariant", EquivariantTransformer(n_layers=n_layers), {"n_layers": n_layers, "window": 2}),
+        ("b_plain", PlainTransformer(L), {"n_layers": 2, "n_heads": 4, "L": L}),
+    ):
+        model.load_state_dict(torch.load(ck / ("equivariant.pt" if "equi" in name else "plain.pt")))
+        model = model.double().eval()
+        # Store weights with 9 significant digits (enough to recover each float32 weight exactly),
+        # and compute the reference outputs with exactly those stored values in float64, as JS does.
+        weights = {k: np.array([float(f"{x:.9g}") for x in np.ravel(v.detach().numpy())]).reshape(v.shape)
+                   for k, v in model.state_dict().items()}
+        model.load_state_dict({k: torch.as_tensor(v) for k, v in weights.items()})
+        with torch.no_grad():
+            pred = model(torch.as_tensor(X)).numpy()
+        payload = {**extra, "weights": {k: {"shape": list(v.shape), "data": v.ravel().tolist()} for k, v in weights.items()},
+                   "test_rmse_per_spin": b2["models"]["equivariant" if "equi" in name else "plain"]["test_rmse"],
+                   "reference": {"inputs": X.tolist(), "energies": pred.tolist()}}
+        save_json(payload, SITE_DATA / f"{name}.json")
+    save_json(r({"couplings": cfg["couplings"], "T": T, "L": L, "starts": starts.tolist(),
+                 "reference": {"inputs": X.tolist(), "energies": energies(X, c).tolist()}}, 7), SITE_DATA / "b_demo.json")
+
+
 def main() -> None:
     torch.set_num_threads(8)
     SITE_DATA.mkdir(parents=True, exist_ok=True)
@@ -170,6 +241,15 @@ def main() -> None:
     save_json(export_a2(), SITE_DATA / "a2.json")
     save_json(export_validation(), SITE_DATA / "validation.json")
     print("[export] a1.json, a2.json, validation.json")
+    if (RESULTS_DIR / "a3_generative_full.json").exists():
+        save_json(export_a3(), SITE_DATA / "a3.json")
+        print("[export] a3.json")
+    if (RESULTS_DIR / "b3_slmc_full.json").exists():
+        save_json(export_b(), SITE_DATA / "b.json")
+        export_b_models()
+        print("[export] b.json, b_equivariant.json, b_plain.json, b_demo.json")
+    if "--only-new" in sys.argv:
+        return
     if "--skip-cnn" not in sys.argv:
         train_browser_cnns()
     for p in sorted(SITE_DATA.glob("*.json")):

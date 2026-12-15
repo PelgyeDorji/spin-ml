@@ -61,3 +61,9 @@ An honest, day-by-day log of what was done, including what went wrong.
 - `scripts/b3_slmc.py`: acceptance, τ, cost in exact evaluations and wall-clock time; correctness vs the Metropolis reference; acceptance vs depth (0–6 layers); 1- vs 4-sweep proposals.
 - Added a frozen-chain guard and a τ-reliability rule (one chain must cover Sokal's window; pooled length ≥ 50τ) after the plain Transformer's SLMC run accepted 0.1% of proposals. Its first-pass "τ = 189, 6.9× speedup" was meaningless, so it is now reported as a bound and excluded from the correctness plot.
 - Results: acceptance linear 0.42, equivariant 0.65, plain 0.001. Equivariant with 4-sweep proposals: 20 exact energies per independent sample, vs 2,625 for Metropolis and ≥ 64 for linear. Acceptance saturates after one layer (not the steady growth reported by Nagai & Tomiya). Plain Metropolis is faster in wall-clock time for this cheap classical Hamiltonian.
+
+## 2026-12-16: Final polish and site
+
+- `scripts/run_all.py` and a `Makefile`: one command reruns every milestone (quick mode: 3.3 min end to end on a laptop CPU, all steps exit 0). Re-running is deterministic (two B2 quick runs agree in every number); quick results refreshed, since the committed B2 quick file predated the learning-rate tuning.
+- Site: new Generative (A3) and SLMC (B) result sections; a live 3D Heisenberg demo running the full Hamiltonian with the trained equivariant and plain Transformers in the browser (validated against PyTorch to ~1e-13, rotation invariance checked in JS). Fixed an export bug (Metropolis reference missing from b.json) and made the browser-vs-PyTorch check exact by computing the reference outputs from the stored weights.
+- README rewritten as a one-page story; `docs/research_summary.md` (2-page summary) and `docs/talking_points.md` (bullets for interviews, not a script); references re-verified with DOIs.

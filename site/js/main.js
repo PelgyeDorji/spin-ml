@@ -312,44 +312,204 @@ function a2Charts(a2) {
   ]);
 }
 
-// --------------------------------------------------------------------------- Module B 3D
+// ---------------------------------------------------------------------------- A3 charts
+const GEN = "#257de0", MC = INK, HELD = "#f47230";
+
+function a3Charts(a3) {
+  const rows = a3.per_T;
+  const held = rows.filter((r) => r.held_out), train = rows.filter((r) => !r.held_out);
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+  // headline numbers, computed from the JSON
+  const worst = held.reduce((a, b) => (b.kl_p_q > a.kl_p_q ? b : a));
+  $("#a3-s1").textContent = mean(held.map((r) => r.kl_p_q)).toFixed(4);
+  $("#a3-s1k").textContent = `mean KL(p‖q) per spin on the ${held.length} held-out temperatures (training temperatures: ${mean(train.map((r) => r.kl_p_q)).toFixed(4)})`;
+  $("#a3-s2").innerHTML = `${worst.kl_p_q.toFixed(4)} <small>at T = ${worst.T}</small>`;
+  const nb = train.filter((r) => Math.abs(r.T - worst.T) < 0.07).map((r) => `${r.kl_p_q.toFixed(4)} at ${r.T}`).join(", ");
+  $("#a3-s2k").textContent = `largest held-out KL per spin; neighbouring training temperatures: ${nb}. No sign of a held-out penalty.`;
+  const accs = rows.map((r) => r.nmc_acceptance);
+  $("#a3-s3").innerHTML = `${(100 * Math.min(...accs)).toFixed(0)}–${(100 * Math.max(...accs)).toFixed(0)}<small>%</small>`;
+  $("#a3-s3k").textContent = `acceptance when the model proposes whole lattices inside exact Monte Carlo (lowest at T = ${rows.reduce((a, b) => (b.nmc_acceptance < a.nmc_acceptance ? b : a)).T}, just above Tc)`;
+
+  // thermodynamics with tabs
+  const LABELS = { energy: "energy per spin", specific_heat: "specific heat per spin", abs_m: "⟨|m|⟩", susceptibility: "susceptibility per spin" };
+  const thermo = new XYChart($("#a3-thermo"), { xLabel: "temperature T", yLabel: "energy per spin", refLines: [{ x: T_C, label: "Tc" }] });
+  const pts = (list, side, k) => list.map((r) => ({ x: r.T, y: r[side][k], err: r[side][k + "_err"] }));
+  const showThermo = (k) => {
+    thermo.opt.yLabel = LABELS[k];
+    const series = [
+      { id: "mc", label: "Monte Carlo (reference set)", color: MC, marker: "circle", hollow: true, points: pts(rows, "mc", k) },
+      { id: "gen", label: "generated, training T", color: GEN, marker: "square", points: pts(train, "gen", k) },
+      { id: "held", label: "generated, held-out T", color: HELD, marker: "triangle", hollow: true, markerSize: 60, points: pts(held, "gen", k) },
+    ];
+    if (k === "energy") series.unshift({ id: "exact", label: "exact (Kaufman, L = 16)", color: "#a9a49a", dashed: true, width: 1.4, curve: rows.map((r) => ({ x: r.T, y: r.energy_exact })) });
+    thermo.setSeries(series);
+  };
+  makeTabs($("#a3-tabs"), [["energy", "Energy"], ["specific_heat", "Specific heat"], ["abs_m", "|m|"], ["susceptibility", "Susceptibility"]], showThermo, "energy");
+
+  const kl = new XYChart($("#a3-kl"), { xLabel: "temperature T", yLabel: "KL(p‖q) per spin", height: 300, refLines: [{ x: T_C, label: "Tc" }, { y: 0 }], yFormat: (v) => v.toFixed(4) });
+  kl.setSeries([
+    { id: "tr", label: "training T", color: GEN, marker: "square", points: train.map((r) => ({ x: r.T, y: r.kl_p_q, err: r.kl_p_q_err })) },
+    { id: "ho", label: "held-out T", color: HELD, marker: "triangle", hollow: true, markerSize: 60, points: held.map((r) => ({ x: r.T, y: r.kl_p_q, err: r.kl_p_q_err })) },
+  ]);
+  const nmc = new XYChart($("#a3-nmc"), { xLabel: "temperature T", yLabel: "acceptance rate", height: 300, yDomain: [0, 1], refLines: [{ x: T_C, label: "Tc" }], yFormat: (v) => v.toFixed(3) });
+  nmc.setSeries([
+    { id: "tr", label: "training T", color: GEN, marker: "square", points: train.map((r) => ({ x: r.T, y: r.nmc_acceptance })) },
+    { id: "ho", label: "held-out T", color: HELD, marker: "triangle", hollow: true, markerSize: 60, points: held.map((r) => ({ x: r.T, y: r.nmc_acceptance })) },
+  ]);
+
+  // gallery
+  const L = a3.L, nShow = 8;
+  const mk = (host) => Array.from({ length: nShow }, () => {
+    const c = document.createElement("canvas");
+    c.width = L; c.height = L;
+    host.appendChild(c);
+    return makePainter(c, L);
+  });
+  const pg = mk($("#a3-gal-gen")), pm = mk($("#a3-gal-mc"));
+  const slider = $("#a3-T");
+  slider.max = String(rows.length - 1);
+  let offset = 0;
+  const decode = (str) => Int8Array.from(str, (ch) => (ch === "1" ? 1 : -1));
+  const draw = () => {
+    const r = rows[+slider.value];
+    $("#a3-T-val").textContent = r.T.toFixed(3);
+    const tag = $("#a3-T-tag");
+    tag.textContent = r.held_out ? "never seen in training" : "training temperature";
+    tag.classList.toggle("held", r.held_out);
+    for (let i = 0; i < nShow; i++) {
+      pg[i](decode(r.samples_gen[(offset + i) % r.samples_gen.length]));
+      pm[i](decode(r.samples_mc[(offset + i) % r.samples_mc.length]));
+    }
+  };
+  slider.value = String(rows.findIndex((r) => r.T === 2.27) >= 0 ? rows.findIndex((r) => r.T === 2.27) : 12);
+  slider.addEventListener("input", draw);
+  $("#a3-shuffle").addEventListener("click", () => { offset = (offset + nShow) % rows[0].samples_gen.length; draw(); });
+  draw();
+}
+
+// ------------------------------------------------------------------- Module B result charts
+const MODEL = {
+  linear: { color: "#257de0", marker: "circle", label: "linear" },
+  plain: { color: "#d28e05", marker: "square", label: "plain Transformer" },
+  plain_rotaug: { color: "#e24d8b", marker: "diamond", label: "plain + rotation augmentation" },
+  equivariant: { color: "#6a4ce2", marker: "triangle", label: "equivariant Transformer" },
+};
+
+function bCharts(b) {
+  const m = b.b2.models, s3 = b.b3;
+  const eq = m.equivariant, li = m.linear, pl = m.plain;
+  $("#b-s1").innerHTML = `${eq.test_rmse.toFixed(3)} <small>vs ${li.test_rmse.toFixed(3)} / ${pl.test_rmse.toFixed(3)}</small>`;
+  $("#b-s1k").textContent = `test error (energy per spin): equivariant (${eq.n_params.toLocaleString()} params) vs linear (${li.n_params}) / plain Transformer (${pl.n_params.toLocaleString()}); energies vary by ${b.b2.energy_std_per_spin.toFixed(2)}`;
+  $("#b-s2").innerHTML = `${eq.rotation.max.toExponential(0)} <small>vs ${pl.rotation.median.toExponential(0)}</small>`;
+  $("#b-s2k").textContent = "change in predicted energy per spin after a random rotation: equivariant (largest) vs plain Transformer (typical). Exact answer: 0";
+  const sl = s3.models;
+  $("#b-s3").innerHTML = `${(100 * sl.equivariant.acceptance).toFixed(0)}% <small>vs ${(100 * sl.linear.acceptance).toFixed(0)}% / ${(100 * sl.plain.acceptance).toFixed(1)}%</small>`;
+  $("#b-s3k").textContent = `SLMC acceptance (${s3.settings.n_local} local updates per proposal): equivariant vs linear / plain Transformer`;
+
+  // rotation histogram
+  const edges = m.linear.rotation.hist_edges;
+  const centres = edges.slice(0, -1).map((e, i) => (e + edges[i + 1]) / 2);
+  const rot = new XYChart($("#b-rot"), { xLabel: "log10 of |change in energy per spin|", yLabel: "fraction of test configurations", height: 300, xName: "log10 change", xFormat: (v) => v.toFixed(2), yFormat: (v) => v.toFixed(3) });
+  rot.setSeries(Object.entries(m).map(([k, v]) => {
+    const tot = v.rotation.hist_log10.reduce((a, c) => a + c, 0);
+    return { id: k, label: MODEL[k].label, color: MODEL[k].color, connect: true, markerSize: 14, points: v.rotation.hist_log10.map((c, i) => ({ x: centres[i], y: c / tot })) };
+  }));
+
+  // data efficiency
+  const eff = new XYChart($("#b-eff"), { xLabel: "training configurations", yLabel: "test RMSE per spin", height: 300, xLog: true, yLog: true, xName: "n", xFormat: (v) => String(v),
+    refLines: [{ y: b.b2.energy_std_per_spin, label: "spread of the energies" }], yFormat: (v) => v.toFixed(4) });
+  eff.setSeries(Object.entries(b.b2.data_efficiency).map(([k, rows]) => ({ id: k, label: MODEL[k].label, color: MODEL[k].color, marker: MODEL[k].marker, connect: true,
+    points: rows.map((r) => ({ x: r.n_train, y: r.test_rmse_mean })) })));
+
+  // acceptance vs layers
+  const lay = Object.entries(s3.layers).map(([n, v]) => ({ x: +n, y: v.acceptance, err: v.acceptance_err || 0 })).sort((a, c) => a.x - c.x);
+  const lc = new XYChart($("#b-layers"), { xLabel: "number of equivariant attention layers", yLabel: "SLMC acceptance rate", height: 300, xName: "layers", xFormat: (v) => String(v), yFormat: (v) => v.toFixed(3) });
+  lc.setSeries([
+    { id: "eq", label: "equivariant Transformer", color: MODEL.equivariant.color, marker: "triangle", connect: true, points: lay.filter((p) => p.x > 0) },
+    { id: "lin", label: "linear model (0 layers)", color: MODEL.linear.color, marker: "circle", markerSize: 70, points: lay.filter((p) => p.x === 0) },
+  ]);
+
+  // SLMC table
+  const met = s3.metropolis, N = met.L * met.L;
+  const metCost = 2 * met.tau_energy * N, metWall = 2 * met.tau_energy * met.seconds_per_sweep;
+  const tbl = $("#b-slmc-table");
+  tbl.replaceChildren();
+  const head = tbl.createTHead().insertRow();
+  for (const h of ["sampler", "acceptance", "τ (steps)", "exact energies per independent sample", "speed-up in exact energies", "wall-clock per independent sample", "energy per spin"]) {
+    const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+  }
+  const body = tbl.createTBody();
+  const add = (cells, muted) => { const tr = body.insertRow(); if (muted) tr.className = "muted"; cells.forEach((c) => { tr.insertCell().textContent = c; }); };
+  const ms = (sec) => (sec < 1e-3 ? `${(sec * 1e6).toFixed(0)} µs` : sec < 1 ? `${(sec * 1e3).toFixed(1)} ms` : `${sec.toFixed(1)} s`);
+  add(["plain Metropolis", fmt(met.acceptance, 2), `${met.tau_energy.toFixed(1)} sweeps`, Math.round(metCost).toLocaleString(), "1×", ms(metWall), `${met.energy.toFixed(4)} ± ${met.energy_err.toFixed(4)}`]);
+  const sweeps = (n) => `${n / N} sweep${n > N ? "s" : ""}`;
+  const rows = [["linear", sl.linear, s3.settings.n_local], ["plain", sl.plain, s3.settings.n_local], ["equivariant", sl.equivariant, s3.settings.n_local]];
+  for (const k of ["linear", "equivariant"]) if (s3.proposal_length[k]) rows.push([k, s3.proposal_length[k], s3.settings.long_local]);
+  for (const [k, r, nl] of rows) {
+    const name = `SLMC + ${MODEL[k].label} (${sweeps(nl)} / proposal)`;
+    if (r.frozen) { add([name, "0.00", "∞", "∞", "–", "–", "chain never moved"], true); continue; }
+    if (!r.tau_reliable) { // run too short to measure tau: report bounds only
+      add([name, fmt(r.acceptance, r.acceptance < 0.01 ? 3 : 2), `≥ ${r.tau_steps.toFixed(0)}`, `≥ ${Math.round(r.exact_evals_per_indep_sample).toLocaleString()}`,
+        `≤ ${r.speedup_vs_metropolis_exact_evals.toFixed(0)}×`, "–", r.acceptance < 0.01 ? "almost never moved" : `${r.energy.toFixed(4)} ± ${r.energy_err.toFixed(4)}`], true);
+      continue;
+    }
+    add([name, fmt(r.acceptance, 2), r.tau_steps.toFixed(1), Math.round(r.exact_evals_per_indep_sample).toLocaleString(),
+      `${r.speedup_vs_metropolis_exact_evals.toFixed(0)}×`, ms(2 * r.tau_steps * r.seconds_per_step_per_chain), `${r.energy.toFixed(4)} ± ${r.energy_err.toFixed(4)}`]);
+  }
+  $("#b-slmc-sub").textContent = `L = ${met.L}, T = ${met.T}; ${s3.settings.n_chains} independent chains, one sweep = ${N} cheap local updates. Greyed rows: run too short to pin down τ, so only bounds are shown.`;
+  $("#b-slmc-note").textContent = "Exact-energy counts matter when the true Hamiltonian is expensive (the fermion models SLMC was built for); there SLMC wins. In this classical model the exact energy is cheap, so plain Metropolis is faster in wall-clock time, and the table shows that too.";
+}
+
+// ---------------------------------------------------------------- Module B: live 3D + models
 function moduleB() {
   const host = $("#b-view");
   let started = false;
   new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting || started) return;
     started = true;
-    let mod;
+    let mod, hm;
     try {
-      mod = await import("./spins3d.js");
+      [mod, hm] = await Promise.all([import("./spins3d.js"), import("./heisenberg_models.js")]);
     } catch {
       host.textContent = "3D view unavailable (could not load three.js).";
       return;
     }
     const { Heisenberg, SpinView, randomRotation, rotationAt } = mod;
-    const model = new Heisenberg(8, { J: 1, K: 0.3 });
+    const [demo, eqSpec, plSpec] = await Promise.all([loadJSON("b_demo.json"), loadJSON("b_equivariant.json"), loadJSON("b_plain.json")]).catch(() => [null, null, null]);
+    const couplings = demo ? demo.couplings : { J1: 1, J2: 0.3, K: 1, J4: 0.5 };
+    const model = new Heisenberg(8, couplings);
+    const starts = demo ? demo.starts.map((c) => Float64Array.from(c.flat(2))) : [];
+    if (starts.length) model.load(starts[Math.floor(Math.random() * starts.length)]);
+    const eqModel = eqSpec ? new hm.EquivariantModel(eqSpec) : null;
+    const plModel = plSpec ? new hm.PlainTransformerModel(plSpec) : null;
     let view;
     try { view = new SpinView(host, model); } catch { host.textContent = "3D view needs WebGL, which this browser has disabled."; return; }
-    for (let i = 0; i < 200; i++) model.sweep();
-    let paused = false, anim = null;
     const tSlider = $("#b-T");
+    model.T = +tSlider.value;
+    for (let i = 0; i < 50; i++) model.sweep();
+    let paused = false, anim = null, lastPred = 0;
     const setT = () => { model.T = +tSlider.value; $("#b-T-val").textContent = (+tSlider.value).toFixed(2); };
     tSlider.addEventListener("input", setT); setT();
+    const predict = () => ({
+      E: model.energy() / model.N,
+      eq: eqModel ? eqModel.energy(model.S, 8) / model.N : NaN,
+      pl: plModel ? plModel.energy(model.S, 8) / model.N : NaN,
+    });
+    const showPred = (p) => { $("#b-E").textContent = fmt(p.E, 5); $("#b-Eq").textContent = fmt(p.eq, 5); $("#b-Pl").textContent = fmt(p.pl, 5); };
+    const setPaused = (v) => { paused = v; const b = $("#b-pause"); b.setAttribute("aria-pressed", String(v)); b.textContent = v ? "Resume" : "Pause"; };
     $("#b-random").addEventListener("click", () => model.randomize());
-    $("#b-pause").addEventListener("click", (ev) => { paused = !paused; ev.target.setAttribute("aria-pressed", String(paused)); ev.target.textContent = paused ? "Resume" : "Pause"; });
+    $("#b-pause").addEventListener("click", () => setPaused(!paused));
     $("#b-rotate").addEventListener("click", () => {
       if (anim) return;
-      // pause thermal updates so the readout shows the energy before and after the rotation
-      paused = true;
-      $("#b-pause").setAttribute("aria-pressed", "true");
-      $("#b-pause").textContent = "Resume";
+      setPaused(true); // freeze thermal updates so the change is due to the rotation alone
       const { quat } = randomRotation();
-      anim = { q: quat, S0: Float64Array.from(model.S), E0: model.energy(), t0: performance.now() };
-      $("#b-dE").textContent = "rotating…";
+      anim = { q: quat, S0: Float64Array.from(model.S), before: predict(), t0: performance.now() };
+      for (const id of ["#b-dE", "#b-dEq", "#b-dPl"]) $(id).textContent = "rotating…";
     });
-    const loop = () => {
+    const loop = (now) => {
       if (anim) {
-        const t = Math.min(1, (performance.now() - anim.t0) / 1400);
+        const t = reduceMotion ? 1 : Math.min(1, (now - anim.t0) / 1400);
         const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const R = rotationAt(anim.q, ease);
         for (let k = 0; k < model.N; k++) {
@@ -359,19 +519,24 @@ function moduleB() {
           model.S[3 * k + 2] = R[6] * x + R[7] * y + R[8] * z;
         }
         if (t >= 1) {
-          const dE = Math.abs(model.energy() - anim.E0);
-          $("#b-dE").textContent = `${dE.toExponential(1)} (rounding error)`;
+          const after = predict();
+          showPred(after);
+          const d = (a, b) => Math.abs(a - b).toExponential(1);
+          $("#b-dE").textContent = `${d(after.E, anim.before.E)}`;
+          $("#b-dEq").textContent = `${d(after.eq, anim.before.eq)}`;
+          $("#b-dPl").textContent = `${d(after.pl, anim.before.pl)}`;
           anim = null;
         }
       } else if (!paused) {
         model.sweep();
+        if (now - lastPred > 250) { showPred(predict()); lastPred = now; }
       }
       view.update();
-      $("#b-E").textContent = (model.energy() / model.N).toFixed(10);
       view.render();
       requestAnimationFrame(loop);
     };
-    loop();
+    showPred(predict());
+    requestAnimationFrame(loop);
   }, { rootMargin: "200px" }).observe(host);
 }
 
@@ -381,3 +546,5 @@ moduleB();
 Promise.all([loadJSON("a1.json"), loadJSON("a2.json")])
   .then(([a1, a2]) => { a1Charts(a1); a2Charts(a2); })
   .catch((err) => console.error("Could not load results data", err));
+loadJSON("a3.json").then(a3Charts).catch((err) => console.error("Could not load A3 data", err));
+loadJSON("b.json").then(bCharts).catch((err) => console.error("Could not load Module B data", err));
